@@ -23,7 +23,7 @@ Delivery lot: LB-PYR-001
 
 Net total: EUR 285,700 excluding VAT.
 
-VAT: The applicable VAT shall be accounted for separately; this synthetic record specifies no VAT rate or gross total.
+VAT: The applicable VAT shall be accounted for separately; this invoice states the net amount only.
 
 The purchaser receives the invoice and signed lot acceptance on 16 April 2027. The payment due date is 16 May 2027. No souvenir pyramids or camel parking charges appear on this invoice.
 

@@ -4,7 +4,7 @@ SYNTHETIC TEST DOCUMENT - fictional parties, created for TrustSlice testing.
 
 Register: PYR-012  
 Issue date: 19 January 2027  
-Status: fictional confirmation, not the executed guarantee instrument
+Status: confirmation only, not the executed guarantee instrument
 ### 1. Confirmed amount and validity
 
 Vault & Obelisk Guarantee Bank confirms guarantee VGB-PYR-96317 for EUR 4,137,725. The guarantee expires on 30 November 2027 unless the issuing bank confirms an extension. Finance shall retain the confirmation with the guarantee record. The bank has no provision for renewal in perpetuity, even for pyramids.

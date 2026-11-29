@@ -20,4 +20,4 @@ The site manager shall use Revision B of the approved programme after the contra
 
 ### 4. Revision record
 
-The contract administrator shall preserve Revision A as historical evidence and issue Revision B to the affected teams. The parties shall apply the signed variation to the interim target only. The authorized representatives confirm the variation in the fictional change record; the Sphinx remains outside the scope.
+The contract administrator shall preserve Revision A as historical evidence and issue Revision B to the affected teams. The parties shall apply the signed variation to the interim target only. The authorized representatives confirm the variation in the signed change record; the Sphinx remains outside the scope.
