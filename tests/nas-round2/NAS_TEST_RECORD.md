@@ -126,7 +126,13 @@ Design: one shared folder, one subfolder per audience account. The requester wri
 
 Steps (admin, Files): create shared folder `TS_REQUESTS` (initially admin-only, "Hide subfolders and files from users without permissions" enabled); create the five subfolders; per subfolder Properties → Permissions as in the table, "Operated successfully" each time; then share-level Read-only for the five `ts_*` accounts with "None: modify current folder permissions only". Read-back after the share-level change: `TS_REQUESTS/ts_site` still shows `ts_site` Read/Write and the four other accounts Deny access, so the share-level change did not overwrite the subfolder ACLs.
 
-Cross-account visibility check (another account must not see `ts_site`'s subfolder): pending, see section 8.
+Cross-account visibility check, logged in as `ts_quality` (S-2.5):
+
+| ID | Action | Expected | Observed | Status |
+|---|---|---|---|---|
+| S25-1 | Files → Shared Folder | `TS_REQUESTS` listed next to own view | `TrustSlice`, `TS_REQUESTS`, `TS_VIEW_QUALITY` (3 items) | PASS |
+| S25-2 | Open `TS_REQUESTS` | Only own subfolder | `ts_quality` only ("Total items: 1"); the four other subfolders are hidden | PASS |
+| S25-3 | Type `/volume1/TS_REQUESTS/ts_site` into the path bar | Access refused | "No access permission. Please contact the administrator"; listing unchanged | PASS |
 
 ---
 
@@ -360,7 +366,6 @@ What would make the workflow operable by a business owner without an operator:
 | ID | Test | Needs | Status |
 |---|---|---|---|
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
-| S-2.5 | `TS_REQUESTS` cross-account check: `ts_quality` sees only its own subfolder | `ts_quality` | `NOT_RUN` |
 | D-05c | REQUEST re-run as `ts_site`: card saved to `TS_REQUESTS/ts_site` (status `PENDING_OWNER`) | `ts_site` | `NOT_RUN` |
 | D-05d | Owner answer: list open requests; decline (card → `DECLINED`) or approve (requester-specific view DEFINE + BUILD into `TS_REQUESTS/ts_site`, card → `GRANTED`) | admin | `NOT_RUN` |
 | D-06 | REFRESH with `lifecycle/` Revision B and document 18 | admin | `NOT_RUN` |
