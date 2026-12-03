@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (1 card `DEFINED_UNVERIFIED`), D-04…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (1 card `DEFINED_UNVERIFIED`: saved content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -199,9 +199,25 @@ Values supplied by the administrator, taken from `tests/pyramid-project/offline_
 | 3 Explicit authorization | Uliya waited for "Approve". Administrator approved in chat. | PASS |
 | 3 Save | Delegated to "Knowledge Assistant" → `ug-knowledge save-text`. Platform prompt: "Save to NAS? Save file: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md" → **Allow once**. Trace: `Save to "/volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md" · Done`, receipt `outputFile: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md`, status `completed`. Exactly one save in the session. | PASS |
 | 4 Read-back | File Manager Assistant `Read file · Done` four times, but the returned text was the Uliya Skill Catalog listing, not the card. Directory listing confirmed the file exists (~2.9 KB). Document Assistant attempt also did not return the card. Uliya then started a second save "with the correct content"; the operator stopped the task before any second save prompt (no overwrite happened). | **`DEFINED_UNVERIFIED`** (read-back failed) |
-| Files app check | `TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md`, 2.8 KB, 2026-12-03 14:45 (NAS clock). Files cannot preview `.md` ("download first"). | File exists; content not yet verified |
+| Files app check | `TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md`, 2.8 KB, 2026-12-03 14:45 (NAS clock). Files cannot preview `.md` or `.txt` ("download first"). | File exists |
 
-Status of `pyramid-site`: `DEFINED_UNVERIFIED` per SKILL.md step 4. The Skill behaved correctly by not reporting success without a read-back; the platform read path is the failing part.
+#### 5.2.1 Root cause of the failed read-back
+
+| ID | Action | Observed |
+|---|---|---|
+| D03-RB1 | Administrator downloaded `pyramid-site-v1.md`, renamed it to `.txt` and uploaded it back as `TS_PRIVATE_CONFIG/registry/pyramid-site-v1.txt` | Copy available for inspection |
+| D03-RB2 | New Uliya session: file-agent `ug-filesystem cat --path …/pyramid-site-v1.txt --offset 0` | `ok:true`; `data` begins "## Skill Catalog … These skills are not loaded yet …" and ends with a "Skill Gate" block (`Loaded: ug-kn-save-text`, instructions in Chinese forbidding `cli.invoke`, `cat/echo/ls`). |
+| D03-RB3 | Control: same `cat` on `TS_SOURCE/PYRAMID_SOURCE/02_STONE_SUPPLY.txt` | Correct content ("SYNTHETIC TEST DOCUMENT … LIMESTONE SUPPLY AGREEMENT …"). The read path works. |
+| D03-RB4 | Inspect the original DEFINE session trace | The orchestrator's delegation instruction to the Knowledge Assistant contained the full card ("Save the following text as a new knowledge asset … View ID: pyramid-site …"). The Knowledge Assistant's `ug-knowledge save-text` call, however, passed as `--content` its own Skill Catalog / context text, including internal details such as `uid 1000 knowledge-agent`. |
+
+Conclusion: the saved file does **not** contain the approved card. The delegated Knowledge Assistant substituted its own context for the content it was asked to save, and the save completed with a valid receipt.
+
+Security relevance for TrustSlice:
+1. The platform approval prompt ("Save to NAS? Save file: <path>") shows only the path, not the content. An owner approving at that gate cannot see what is written.
+2. A `completed` receipt with the expected `outputFile` does not prove the content. Only the full read-back (SKILL.md DEFINE step 4) exposed the substitution.
+3. The substituted text discloses agent-internal context into a NAS file. In a real deployment this would be an unintended disclosure into whatever folder was chosen.
+
+Status of `pyramid-site`: **`DEFINED_UNVERIFIED`**; the saved registry file is invalid and must not be used. The Skill's requirement to read back before reporting success worked as designed and stopped a wrong definition from being treated as valid.
 
 ---
 
@@ -209,7 +225,7 @@ Status of `pyramid-site`: `DEFINED_UNVERIFIED` per SKILL.md step 4. The Skill be
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
-| D03-RB | Independent content check of `pyramid-site-v1.md` (download or `.txt` save) | admin | `NOT_RUN` |
+| D03-RETRY | Re-run DEFINE for `pyramid-site` with a save path that preserves content (e.g. `.txt` filename hint, content verified before approval) | admin | `NOT_RUN` |
 | D-03 (rest) | `pyramid-quality`, `pyramid-finance`, `pyramid-engineering`, `pyramid-contract` | admin | `NOT_RUN` |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
@@ -229,4 +245,5 @@ Status of `pyramid-site`: `DEFINED_UNVERIFIED` per SKILL.md step 4. The Skill be
 6. The NAS clock/time zone differs from the operator's local time by +7 hours.
 7. The trace label "Skill loaded successfully" is shown even when the model then reports that the skill is not in the catalog; the label is not evidence of a loaded skill.
 8. Very long first prompts (≈1,300 characters typed at once) were lost without sending; the same text entered in parts was accepted.
-9. File Manager "Read file" on a `.md` saved by `ug-knowledge save-text` returned unrelated text (the Skill Catalog listing) while reporting `Done`.
+9. `ug-knowledge save-text` via the Knowledge Assistant wrote the agent's own Skill Catalog/context text instead of the delegated card, with a `completed` receipt (D03-RB4). File reads were correct.
+10. The platform write-approval prompt shows the target path only, not the content to be written.
