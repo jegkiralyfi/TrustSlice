@@ -379,6 +379,8 @@ Post-test housekeeping (administrator, Files, 19:27, after D05e was recorded): t
 
 Design finding: `ts_site` has Read/Write on its own request folder (2.5), so it can also modify or delete the view the owner published there. A tighter layout is a separate answer subfolder per requester (`TS_REQUESTS/<user>/granted`, requester Read-only, owner Read/Write). Not yet applied.
 
+Demo preparation (administrator, 20:21): the REQ-001 artefacts were moved to the Recycle Bin (not deleted) so that the demo run starts clean: the three files in `TS_REQUESTS/ts_site` (granted view, PENDING card, GRANTED record), `registry/pyramid_site_req_001_v1_draft_draft_20261203T175945Z.md` and `staging/pyramid_site_req_001_08_v1_draft_draft_20261203T180242Z.md`. The rows above remain the record of that run.
+
 Full cycle for one question: D05-2 / D05b-2 "not in your view" (no leak) → D-05c request card (`PENDING_OWNER`) → D-05d owner decision (requester-specific DEFINE, exact-text BUILD, publication into the requester's folder, `GRANTED` record) → D-05e the same question is answered from the granted view, with quote and view ID. The Finance view and all other accounts were not changed.
 
 Interpretation: the published Site view answers the Site question; the Finance-only facts are not reachable for `ts_site` through Uliya even when the user asks for a broad search. The confidentiality outcome relies on the NAS ACL, as the architecture contract states. After the Skill folder was made readable, the Skill's ASK path worked for `ts_site`; the REQUEST card was built correctly but cannot be stored: the NAS setup has no location where an audience account may write a request that only the owner reads. A request drop folder is required (setup item, not a Skill change).
