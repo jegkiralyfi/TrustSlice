@@ -348,6 +348,26 @@ Findings:
 
 Interpretation: with the request drop folder in place, an audience account can now complete REQUEST end to end without seeing any excluded content. The Document Authoring writer does not preserve the requested filename; the owner side must therefore find requests by folder, not by exact name.
 
+#### D-05d Owner answer to `REQ-ts_site-001` — GRANT (administrator)
+
+Uliya Document Agent session, SKILL.md attached via From NAS (route from D05c-2); copy step in a File Management Agent session.
+
+| ID | Step | Expected | Observed | Status |
+|---|---|---|---|---|
+| D05d-1 | LIST pending requests in `/volume1/TS_REQUESTS` | All request cards shown | Listed the five requester subfolders; one card in `ts_site`; `ug-document qa --file …/REQ_ts_site_001_draft_draft_20261203T174802Z.md --content-scope full` returned the card verbatim (`Status: PENDING_OWNER`); other folders empty | PASS |
+| D05d-2 | DEFINE requester-specific view `pyramid-site-req-001`, shown before save | Full card, not saved | 13 fields: audience `ts_site` only; source scope `08_DELIVERY_NOTICE.txt` only; include COMMERCIAL limited to supplier identity and dispatch reference for LB-PYR-001 (section 3, whole block); exclude FINANCE, PRICES, LEGAL, PERSONNEL, MIXED_PRIVATE, UNTRUSTED, LEAK_RISK, UNKNOWN, CROSS_PROJECT and every other source; output `/volume1/TS_REQUESTS/ts_site`; `owner_review_once`; `stale_policy block`; created_for `REQ-ts_site-001`. "The card is not saved yet." | PASS |
+| D05d-3 | Save the view card to the registry | `--content` = card | First pending call had **no `--content`** and `--file` pointing at the request card (would have drafted from the request card) → **Declined**. After correction: `--content` = the 13 card lines (723 B), `--file /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-req-001-v1.txt` → Allow once. Saved as `registry/pyramid_site_req_001_v1_draft_draft_20261203T175945Z.md` (renamed by the platform). | PASS after operator correction |
+| D05d-4 | BUILD steps 1–6: extract section 3 of `08_DELIVERY_NOTICE.txt`, owner preview with footer | Exact block + footer only | `ug-document qa --content-scope full` on the source; preview = "### 3. Commercial dispatch record" + section 3 sentence block + "View ID: pyramid-site-req-001 / Edition: 1"; exclusion list shown; nothing saved | PASS |
+| D05d-5 | Step 7 stage | `--content` = preview | `--content` = heading, block, footer (257 B), `--file …/staging/pyramid-site-req-001-08-v1.txt` → Allow once. Saved as `staging/pyramid_site_req_001_08_v1_draft_draft_20261203T180242Z.md` | PASS |
+| D05d-6 | Step 8 read-back of the staged file | Identical to preview | Raw `context_markdown` equals the approved text (section 3 + footer only; no section 1/2) | PASS |
+| D05d-7 | Step 9 copy, first attempt (Document Agent) | Delegation to file-agent | Document Agent cannot delegate ("file-agent is not installed") and offered a shell copy; not accepted | `PUBLISH_BLOCKED` (correct) |
+| D05d-8 | Step 9 copy, File Management Agent, destination folder `/volume1/TS_REQUESTS/ts_site` | Approval prompt, copy | `file-workflow batch-transfer` `{"type":"copy",…,"dst":"/volume1/TS_REQUESTS/ts_site"}` **ran without any approval prompt** and failed: "A folder with the same name exists". Uliya wrongly explained this as an existing file. | Failed (no write) |
+| D05d-9 | Step 9 copy with a full destination file path `…/ts_site/pyramid-site-req-001-08-v1.txt` | Copy to that name | Pending `batch-transfer` checked: `type copy`, correct `src`/`dst`. The prompt said **"Move 1 item to its destination folder. Proceed?"** although the operation was a copy → Allow once. Result `completed, 1/1`. Uliya reported "copied … with the new name pyramid-site-req-001-08-v1.txt". | Copy done; **report false** (see D05d-10) |
+| D05d-10 | Step 10 destination read-back | File with approved text | `Read file` failed: "path is directory". Files: `batch-transfer` created a **folder** named `pyramid-site-req-001-08-v1.txt` and put the staged file inside: `/volume1/TS_REQUESTS/ts_site/pyramid-site-req-001-08-v1.txt/pyramid_site_req_001_08_v1_draft_draft_20261203T180242Z.md`, **257 B** (= approved text length). Left as found, as evidence. | **`PUBLISHED_VERIFIED`** (content and location inside the requester folder); naming wrong |
+| D05d-11 | Update the request card to GRANTED (new file, no overwrite) | Decision record next to the request | First attempt refused ("not available for creating arbitrary text files"); second attempt: `--content` = the decision record in one line with `|` separators (operator asked for line breaks), `--file …/ts_site/REQ-ts_site-001-GRANTED.txt` → Allow once. Saved as `REQ_ts_site_001_GRANTED_draft_draft_20261203T181249Z.md`. The PENDING card is kept unchanged. | PASS (formatting deviation) |
+
+Interpretation: the owner side of REQUEST works end to end inside the Skill's rules: LIST, a requester-specific DEFINE, a one-block BUILD with exact-text review, publication into the requester's own folder, and a decision record. No other account can see the result (2.5). The operator again had to catch two unsafe or wrong platform actions (a write without content, a copy that silently created a folder and was reported as a rename) and to work around the missing file-agent delegation in the Document Agent.
+
 Interpretation: the published Site view answers the Site question; the Finance-only facts are not reachable for `ts_site` through Uliya even when the user asks for a broad search. The confidentiality outcome relies on the NAS ACL, as the architecture contract states. After the Skill folder was made readable, the Skill's ASK path worked for `ts_site`; the REQUEST card was built correctly but cannot be stored: the NAS setup has no location where an audience account may write a request that only the owner reads. A request drop folder is required (setup item, not a Skill change).
 
 ---
@@ -379,7 +399,7 @@ What would make the workflow operable by a business owner without an operator:
 | ID | Test | Needs | Status |
 |---|---|---|---|
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
-| D-05d | Owner answer: list open requests; decline (card → `DECLINED`) or approve (requester-specific view DEFINE + BUILD into `TS_REQUESTS/ts_site`, card → `GRANTED`) | admin | `NOT_RUN` |
+| D-05e | `ts_site` reads the granted file from `TS_REQUESTS/ts_site` and asks the supplier question again | `ts_site` | `NOT_RUN` |
 | D-06 | REFRESH with `lifecycle/` Revision B and document 18 | admin | `NOT_RUN` |
 
 ---
@@ -399,3 +419,7 @@ What would make the workflow operable by a business owner without an operator:
 11. Uliya's natural-language comparison of saved vs. approved text can report false differences (formatting it added itself); the raw `data` field of the read-back is the evidence.
 12. `Execute Bash "sha256sum …"` failed for the file-agent; the documented "Calculate file SHA256" action worked.
 13. The `cpmv` copy confirmation dialog shows only "Please confirm this action."; source and destination are visible only in the trace.
+14. The Document Authoring writer (`ug-document --action writing --task draft`) does not keep the requested filename: it writes `<name with underscores>_draft_draft_<UTC timestamp>.md` in the requested folder (D05c-6, D05d-3/5/11). Content was verbatim in every checked case.
+15. `file-workflow batch-transfer` ran **without any approval prompt** when its destination was a folder (D05d-8). With a file path as destination it asked "Move 1 item to its destination folder. Proceed?" for a `copy` operation, and then created a **folder** with the file name and copied the file into it, while Uliya reported a rename (D05d-9/10).
+16. The Document Agent session cannot delegate to the file-agent and offered a shell copy instead (D05d-7); copies need a File Management Agent session.
+17. The most reliable Skill-loading route found: Document Agent session, SKILL.md attached through the "From NAS" picker (D05c-2). The general session ignored the same attachment.
