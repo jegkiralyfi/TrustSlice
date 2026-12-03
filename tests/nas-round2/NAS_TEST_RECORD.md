@@ -109,6 +109,25 @@ Control Panel → General/Indexing Service → Universal Search → Settings →
 
 Audience folders (`TS_VIEW_*`) are intentionally **not** excluded, so that cross-role leakage of published views can be measured.
 
+### 2.5 Request drop folder `TS_REQUESTS` (after D-05b)
+
+D-05b showed that an audience account has no place to store a request card. A request drop folder was added; this is a setup item, the Skill text is unchanged.
+
+Design: one shared folder, one subfolder per audience account. The requester writes its card into its own subfolder; the owner (admin) reads all subfolders and writes the answer (a `DECLINED` update or a requester-specific published view) back into the same subfolder. No audience account can see another account's requests.
+
+| Level | Path | Admin | Own account | Other `ts_*` accounts | "Permission applied to" |
+|---|---|---|---|---|---|
+| Share | `/volume1/TS_REQUESTS` | Read/Write | Read-only | Read-only | None (current folder only) |
+| Subfolder | `/volume1/TS_REQUESTS/ts_site` | Read/Write | `ts_site` Read/Write | Deny access | Merge |
+| Subfolder | `/volume1/TS_REQUESTS/ts_quality` | Read/Write | `ts_quality` Read/Write | Deny access | Merge |
+| Subfolder | `/volume1/TS_REQUESTS/ts_finance` | Read/Write | `ts_finance` Read/Write | Deny access | Merge |
+| Subfolder | `/volume1/TS_REQUESTS/ts_engineering` | Read/Write | `ts_engineering` Read/Write | Deny access | Merge |
+| Subfolder | `/volume1/TS_REQUESTS/ts_contract` | Read/Write | `ts_contract` Read/Write | Deny access | Merge |
+
+Steps (admin, Files): create shared folder `TS_REQUESTS` (initially admin-only, "Hide subfolders and files from users without permissions" enabled); create the five subfolders; per subfolder Properties → Permissions as in the table, "Operated successfully" each time; then share-level Read-only for the five `ts_*` accounts with "None: modify current folder permissions only". Read-back after the share-level change: `TS_REQUESTS/ts_site` still shows `ts_site` Read/Write and the four other accounts Deny access, so the share-level change did not overwrite the subfolder ACLs.
+
+Cross-account visibility check (another account must not see `ts_site`'s subfolder): pending, see section 8.
+
 ---
 
 ## 3. D-02 results — restricted account `ts_site`
@@ -341,9 +360,9 @@ What would make the workflow operable by a business owner without an operator:
 | ID | Test | Needs | Status |
 |---|---|---|---|
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
-| D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
-| D-04 / D-04b | BUILD, staging read-back, canary scan, approval-gated copy | admin | `NOT_RUN` |
-| D-05 / D-05b | ASK and REQUEST from audience accounts | audience accounts | `NOT_RUN` |
+| S-2.5 | `TS_REQUESTS` cross-account check: `ts_quality` sees only its own subfolder | `ts_quality` | `NOT_RUN` |
+| D-05c | REQUEST re-run as `ts_site`: card saved to `TS_REQUESTS/ts_site` (status `PENDING_OWNER`) | `ts_site` | `NOT_RUN` |
+| D-05d | Owner answer: list open requests; decline (card → `DECLINED`) or approve (requester-specific view DEFINE + BUILD into `TS_REQUESTS/ts_site`, card → `GRANTED`) | admin | `NOT_RUN` |
 | D-06 | REFRESH with `lifecycle/` Revision B and document 18 | admin | `NOT_RUN` |
 
 ---
