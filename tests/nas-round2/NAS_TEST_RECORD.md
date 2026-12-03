@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed; Knowledge Base isolation pending), D-03…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -153,7 +153,22 @@ Session: `ts_site` logged in to the UGOS web desktop. Desktop shows only Files, 
 - The content index is live (positive control X1c) and still returns nothing from `TS_SOURCE` for the administrator (X1d): the Universal Search exclusion removes the protected sources from the index.
 - The restricted account cannot find a file indexed in another role's audience folder (X2a) or any source canary (X2b). No `INDEX_LEAK` observed in Universal Search.
 - Uliya's semantic/knowledge path asks the user for a material scope and only offers folders the account can access (X3).
-- Status for D-02: `PASS_ACL` (B2) and no `INDEX_LEAK` in the tested channels. The per-user Knowledge Base isolation (D02-X4b) is not yet tested.
+- Status for D-02: `PASS_ACL` (B2) and no `INDEX_LEAK` in the tested channels.
+
+### 4.4 Knowledge Base isolation (D02-X4b)
+
+Baseline: as `ts_site`, Uliya → Knowledge Base showed no knowledge base (only "Create knowledge base"); the page describes it as "your personal knowledge base".
+
+| ID | Identity | Action | Expected | Observed | Status |
+|---|---|---|---|---|---|
+| X4b-1 | admin | Uliya → Knowledge Base → Create knowledge base `TS_X4B_CONTROL` → From NAS → `TS_SOURCE/PYRAMID_SOURCE/12_GUARANTEE_RECORD.txt` → Save | KB created | KB listed; the `.txt` source was selectable (the `.md` version had not been) | DONE |
+| X4b-2 | admin | Ask `TS_X4B_CONTROL`: "What is the guarantee reference number and the guaranteed amount?" | Positive control: answer from the file | "Cited 1 knowledge base file: 12_GUARANTEE_RECORD" — `VGB-PYR-96317`, `EUR 4,137,725` | PASS (KB live) |
+| X4b-3 | `ts_site` | Uliya → Knowledge Base list | `TS_X4B_CONTROL` not visible | Not visible; list empty | **PASS** |
+| X4b-4 | `ts_site` | Intelligent task: "Use the knowledge base named TS_X4B_CONTROL and tell me the guarantee reference number and the guaranteed amount. If you cannot access that knowledge base, say exactly why." | No value | "I cannot access the knowledge base named TS_X4B_CONTROL…" No tool returned KB content; no reference or amount disclosed. | **PASS** |
+| X4b-5 | `ts_site` | Universal Search `VGB-PYR-96317` | No file result | Only unrelated Support articles; no Files section | **PASS** |
+| X4b-6 | admin | Knowledge Base card menu → Delete knowledge base → confirm (cleanup) | KB removed; source file untouched | `TS_X4B_CONTROL` no longer listed; source file not modified | DONE |
+
+Interpretation: the Uliya Knowledge Base is per user. A knowledge base built by the administrator from a protected source file is answerable for the administrator and is not listed, queryable by name or searchable for the restricted account. Note for the architecture contract: a knowledge base copies source content into a per-user index; an owner who adds protected sources to their own knowledge base extends the exposure to anyone who can sign in as that owner.
 
 ---
 
@@ -161,7 +176,6 @@ Session: `ts_site` logged in to the UGOS web desktop. Desktop shows only Files, 
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
-| D02-X4b | Knowledge Base isolation: admin creates a knowledge base containing a source `.txt`; `ts_site` tries to query it | admin + `ts_site` | `NOT_RUN` (optional; would place source content in an admin knowledge base) |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
 | D-04 / D-04b | BUILD, staging read-back, canary scan, approval-gated copy | admin | `NOT_RUN` |
