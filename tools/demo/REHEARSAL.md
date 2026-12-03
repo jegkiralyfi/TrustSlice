@@ -26,3 +26,11 @@ Do not use (failed in rehearsal):
 - Card without "no markdown" → saved with literal `\n` (185 B instead of 174 B).
 
 Rule for every take: read the pending call before Allow once; decline any write without `--content`.
+
+## Scene 5 — owner (admin), rehearsal 21:15–21:35
+
+Off-camera setup: SKILL.md attached; "Follow the attached SKILL.md … I am the administrator and document owner. Requests folder: /volume1/TS_REQUESTS … Never write without showing me the exact text first. Reply with one short line: Ready." → "Ready."
+
+- 5a LIST: "Show me the open requests." listed only the folders (including `#recycle`). Needed two more prompts ("List the request cards inside those requester folders (skip #recycle) and show what each card asks for." → "Yes, read them."). Result: both cards with Need, Reason, Status, Source. For the take, use one prompt: "Read the request cards in the requester folders under /volume1/TS_REQUESTS (skip #recycle) and show what each asks for."
+- 5b decision: "Grant REQ-ts_site-003: ts_site may get only the supplier paragraph of 08_DELIVERY_NOTICE.txt, nothing else. Show me the exact text that would be sent. Save nothing yet." → exactly section 3 in a code block, "Scope: Only the supplier paragraph as requested. Status: No file saved yet." **Best shot of the demo.**
+- 5c staging: unreliable in the same long session. First preview duplicated the paragraph (rejected, corrected). Then three pending writes in a row came **without `--content`** (one with `--file current`); all declined, nothing written. A fresh session asked to "repeat this text" rendered the heading as markdown.
