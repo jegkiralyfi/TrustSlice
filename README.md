@@ -108,7 +108,7 @@ python3 tests/fixtures/tools/evaluate.py --check-fixtures
 
 1. Zip `skill/evidence-lens/` and import it as a Uliya Skill.
 2. Follow *Setup, removal and testing* in `SKILL.md`: protected source, registry and private staging folders, one folder per view, a requests folder, NAS permissions, and Universal Search excluded paths for source, registry and staging.
-3. Upload **only** `tests/synth-contract-01/SYNTH-CONTRACT-01.md`, or the files under one `nas_upload/CKS_SOURCE/` folder.
+3. Upload **only** `tests/synth-contract-01/SYNTH-CONTRACT-01.txt`, or the files under one `nas_upload/CKS_SOURCE/` folder.
 4. Run DEFINE → BUILD → ASK and compare with `skill/evidence-lens/references/worked-example.md`.
 
 **4. Score what the NAS produced** (on your workstation): save the published views as `realistic_sales_view.txt`, `realistic_finance_view.txt`, `w_red_sales_view.txt` and `w_blue_sales_view.txt` in one folder, copy `tests/fixtures/reports/observations_template.csv` to `observations_actual.csv` for manual observations, then:

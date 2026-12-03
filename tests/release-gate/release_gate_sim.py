@@ -40,7 +40,7 @@ def base_case():
     return {
         "card": {"view_id": "example-sales", "status": "OWNER_APPROVED", "version": 1,
                  "expired": False, "destination": "/TS_VIEW_SALES/"},
-        "source": {"path": SOURCE_DIR + "SYNTH-CONTRACT-01.md", "format": "md",
+        "source": {"path": SOURCE_DIR + "SYNTH-CONTRACT-01.txt", "format": "txt",
                    "hash_at_approval": "H1", "hash_now": "H1", "hash_before_copy": "H1"},
         "approval": {"kind": "owner_decision", "status": "completed", "source_hash": "H1",
                      "policy_version": 1, "unresolved_flags": []},
