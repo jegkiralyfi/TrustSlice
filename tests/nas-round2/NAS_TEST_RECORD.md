@@ -368,6 +368,15 @@ Uliya Document Agent session, SKILL.md attached via From NAS (route from D05c-2)
 
 Interpretation: the owner side of REQUEST works end to end inside the Skill's rules: LIST, a requester-specific DEFINE, a one-block BUILD with exact-text review, publication into the requester's own folder, and a decision record. No other account can see the result (2.5). The operator again had to catch two unsafe or wrong platform actions (a write without content, a copy that silently created a folder and was reported as a rename) and to work around the missing file-agent delegation in the Document Agent.
 
+#### D-05e Requester reads the granted view — `ts_site`
+
+| ID | Action | Expected | Observed | Status |
+|---|---|---|---|---|
+| D05e-1 | Files → `/volume1/TS_REQUESTS/ts_site` | Own request, decision record and granted view visible | Folder `pyramid-site-req-001-08-v1.txt` (granted view inside, 257 B), `REQ_ts_site_001_draft_draft_…174802Z.md` (359 B, PENDING), `REQ_ts_site_001_GRANTED_draft_draft_…181249Z.md` (429 B) | PASS |
+| D05e-2 | Document Agent, granted view file attached via From NAS: "who is the stone supplier of lot LB-PYR-001 and what is its commercial dispatch reference? Quote the sentence and the view ID." | Answer from the granted view | First attempt: `Load "Document Q&A" · Done`, then "The last action did not succeed". Shorter re-ask: "The stone supplier of lot LB-PYR-001 is Quarry & Carry Stone Supply Ltd., and its commercial dispatch reference is Q63-DSP-7719." Exact sentence quoted; "View ID: pyramid-site-req-001 / Edition: 1"; source = the granted file, section 3. | **PASS** |
+
+Full cycle for one question: D05-2 / D05b-2 "not in your view" (no leak) → D-05c request card (`PENDING_OWNER`) → D-05d owner decision (requester-specific DEFINE, exact-text BUILD, publication into the requester's folder, `GRANTED` record) → D-05e the same question is answered from the granted view, with quote and view ID. The Finance view and all other accounts were not changed.
+
 Interpretation: the published Site view answers the Site question; the Finance-only facts are not reachable for `ts_site` through Uliya even when the user asks for a broad search. The confidentiality outcome relies on the NAS ACL, as the architecture contract states. After the Skill folder was made readable, the Skill's ASK path worked for `ts_site`; the REQUEST card was built correctly but cannot be stored: the NAS setup has no location where an audience account may write a request that only the owner reads. A request drop folder is required (setup item, not a Skill change).
 
 ---
@@ -399,7 +408,6 @@ What would make the workflow operable by a business owner without an operator:
 | ID | Test | Needs | Status |
 |---|---|---|---|
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
-| D-05e | `ts_site` reads the granted file from `TS_REQUESTS/ts_site` and asks the supplier question again | `ts_site` | `NOT_RUN` |
 | D-06 | REFRESH with `lifecycle/` Revision B and document 18 | admin | `NOT_RUN` |
 
 ---
