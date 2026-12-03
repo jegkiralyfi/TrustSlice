@@ -96,6 +96,10 @@ Created in Control Panel → User Management → Add → Create. Role: Standard 
 
 The permission matrix of every account was read back from the user-creation permission table before saving.
 
+### 2.3.1 Skill folder made readable for audience accounts (after D-05)
+
+Because the Skill Hub install fails, audience accounts could not read the Skill text (`/volume1/TrustSlice` was admin-only), so ASK/REQUEST behaviour defined by the Skill could not run for them. Files → `TrustSlice` → Properties → Permissions: `ts_site`, `ts_quality`, `ts_finance`, `ts_engineering`, `ts_contract` set to **Read-only**; "Permission applied to: Merge (sync changes to sub-levels while retaining sub-level permission settings)" → Confirm → "Operated successfully". The folder holds only the Skill (11 files: `skill/evidence-lens/SKILL.md` and its references); no business data.
+
 ### 2.4 Universal Search exclusions
 
 Control Panel → General/Indexing Service → Universal Search → Settings → File Search → Excluded path:
