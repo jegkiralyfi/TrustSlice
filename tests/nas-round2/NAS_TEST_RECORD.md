@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (1 card `DEFINED_UNVERIFIED`: saved content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (`pyramid-site` v2 defined and read back; v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -219,13 +219,29 @@ Security relevance for TrustSlice:
 
 Status of `pyramid-site`: **`DEFINED_UNVERIFIED`**; the saved registry file is invalid and must not be used. The Skill's requirement to read back before reporting success worked as designed and stopped a wrong definition from being treated as valid.
 
+### 5.3 Re-run: `pyramid-site` version 2 (`.txt`, content checked before approval)
+
+Changes compared with 5.2: new Uliya session; `.txt` filename hint; version 2 so that the invalid v1 file is not overwritten; the operator inspected the pending `ug-knowledge save-text --content` argument in the trace before answering the platform prompt.
+
+| Step | Observed | Status |
+|---|---|---|
+| Skill text | First message "Read the file …/SKILL.md directly from my NAS with the file-agent …". Uliya asked to choose the file; operator selected `TrustSlice/skill/evidence-lens/SKILL.md` via "From NAS". `Load "Other File Operations" · Done`, `Read file · Done`; content returned. | PASS |
+| 2 Prepare card | Full card shown, 19 lines. All values kept, including "identity: Enforced by NAS ACL, not by this text" and "source_scopes: /volume1/TS_SOURCE/PYRAMID_SOURCE only". The version line also carries the operator's note "(version 1 file pyramid-site-v1.md is invalid and must not be overwritten)". | PASS |
+| 3 Authorization | Administrator approved in chat. | PASS |
+| 3 Pre-approval content check | Pending call `ug-knowledge save-text --content "View Card: Site Construction … created_for: PYR-001 internal project participants only" --path /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v2.txt --filename-hint pyramid-site-v2`. No catalog or agent-internal text in `--content`. | PASS |
+| 3 Save | Platform prompt "Save to NAS? Save file: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v2.txt" → Allow once. `Save to "…/pyramid-site-v2.txt" · Done`; receipt `outputFile: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v2.txt`. | PASS |
+| 4 Read-back | File-agent `Read file · Done`; returned data 936 characters, 19 lines, starting "View Card: Site Construction" and ending "created_for: PYR-001 internal project participants only"; no catalog text. Uliya compared it with the approved card and reported a match. | **PASS** |
+
+Status of `pyramid-site` v2: **defined and read back** (`PASS_WORKFLOW` for DEFINE). The invalid v1 file and the administrator's `.txt` copy of it remain in the registry folder as evidence and are not part of the registry.
+
+Operator rule derived from this run: before allowing a platform save prompt, check the `--content` argument of the pending `save-text` call in the trace; the prompt itself shows only the path.
+
 ---
 
 ## 6. Pending tests
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
-| D03-RETRY | Re-run DEFINE for `pyramid-site` with a save path that preserves content (e.g. `.txt` filename hint, content verified before approval) | admin | `NOT_RUN` |
 | D-03 (rest) | `pyramid-quality`, `pyramid-finance`, `pyramid-engineering`, `pyramid-contract` | admin | `NOT_RUN` |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
