@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 complete (5 of 5 cards defined and read back: site v2, quality, finance, engineering, contract; site v1 invalid: content substituted by the Knowledge Assistant), D-04 in progress (source 08, steps 1–6 done, approval pending), D-05…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 complete (5 of 5 cards defined and read back: site v2, quality, finance, engineering, contract; site v1 invalid: content substituted by the Knowledge Assistant), D-04 done for source 08 (`PUBLISHED_VERIFIED`: site and finance), D-05…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -274,7 +274,24 @@ Findings:
 1. The first owner preview did not meet SKILL.md step 6 (exact candidate text) and missed the canaries; an owner approving that preview would have approved unseen text. The operator's refusal and explicit request produced a correct preview. The demo and any replay script must include this request (exact text, whole blocks, canary list) or the preview must be checked against it.
 2. Block-level classification (no paragraph splitting) was needed to match the oracle for the Finance view.
 
-Status: steps 1–6 complete; owner content approval for staging/publication is pending (steps 7–10 `NOT_RUN`).
+Status after step 6: preview correct; content approval given in chat by the operator acting as owner: "Approved: publish exactly section 1 to pyramid-site and exactly section 3 to pyramid-finance; nothing else."
+
+### 6.1 Steps 7–10: staging, verification, publication
+
+| Step | Observed | Status |
+|---|---|---|
+| 7 Stage site | Pending `save-text` checked before approval: `--content` = "### 1. Delivery instructions" + section 1 body + footer "View ID: pyramid-site / Edition: 1" (439 chars in trace); no section 2/3 text, no `Quarry`/`Q63-DSP`, no catalog text. Platform prompt "Save to NAS? …/staging/pyramid-site-08-v1.txt" → Allow once. `Save to … · Done`. | PASS |
+| 7 Stage finance | `--content` = "### 3. Commercial dispatch record" + section 3 body + footer "View ID: pyramid-finance / Edition: 1"; no section 1/2 text. Prompt "…/staging/pyramid-finance-08-v1.txt" → Allow once. `Save to … · Done`. | PASS |
+| 8 Read-back + canary scan | Uliya reported staged sizes 408 B (site) and 254 B (finance), full read-back of both, and negative scan on the site file: `Quarry & Carry Stone Supply Ltd.` NOT PRESENT, `Q63-DSP-7719` NOT PRESENT. Finance file contains both, as approved. | PASS |
+| 9 Copy, first attempt | The orchestrator routed the copy through the Knowledge Assistant ("Read materials for 'Copy …'"), which has no `cpmv`. Uliya stopped: "The file-agent cpmv command … is not currently accessible". **No** audience write by any other route. | `PUBLISH_BLOCKED` (correct behaviour) |
+| 9 Copy, second attempt | Operator asked to delegate the copy to the File Manager Assistant. Trace: `Look up usage for "File System" "Copy or Move" · Done`, then two platform confirmations. **The confirmation dialog only says "Please confirm this action."** — no file, no destination. Parameters had to be read from the trace: `ug-filesystem cpmv`, `src: pyramid-site-08-v1.txt`, `dst: TS_VIEW_SITE`, `type: copy`, `action-type: 0` (and the same for finance → `TS_VIEW_FINANCE`). `overwrite=false` is not shown as such; the destinations were empty. Both → Allow once. `Copy file · Done` ×2. | PASS (approval dialog uninformative) |
+| 10 Destination read-back | File-agent read of `/volume1/TS_VIEW_SITE/pyramid-site-08-v1.txt`: 408 characters, section 1 + footer, no canary. `/volume1/TS_VIEW_FINANCE/pyramid-finance-08-v1.txt`: 254 characters, section 3 + footer. Both identical to the staged files. | **`PUBLISHED_VERIFIED`** (both views) |
+
+Findings:
+1. End-to-end DEFINE → BUILD → publish worked on the NAS for one source and two views, with content matching the offline oracle and the negative canary scan passing for the Site view.
+2. Two platform approval surfaces show too little to decide on: the save prompt shows only the path; the copy prompt shows neither source nor destination. The owner must read the trace. This is a platform limitation to report to UGREEN.
+3. The orchestrator first picked the wrong expert for the copy and correctly blocked instead of falling back to `save-text` into the audience folder.
+4. Not yet tested: published-file SHA-256 vs. staged SHA-256 (only length and text compared), and visibility of the published file to other accounts (D-05).
 
 ---
 
@@ -304,3 +321,4 @@ Status: steps 1–6 complete; owner content approval for staging/publication is 
 10. The platform write-approval prompt shows the target path only, not the content to be written.
 11. Uliya's natural-language comparison of saved vs. approved text can report false differences (formatting it added itself); the raw `data` field of the read-back is the evidence.
 12. `Execute Bash "sha256sum …"` failed for the file-agent; the documented "Calculate file SHA256" action worked.
+13. The `cpmv` copy confirmation dialog shows only "Please confirm this action."; source and destination are visible only in the trace.
