@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (4 of 5 cards defined and read back: site v2, quality, finance, engineering; contract pending; site v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 complete (5 of 5 cards defined and read back: site v2, quality, finance, engineering, contract; site v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -245,7 +245,7 @@ Each card used the same procedure: values from `DEFINE_CARDS.md` with actual pat
 | `pyramid-quality` | `/volume1/TS_VIEW_QUALITY` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-quality-v1.txt` | 851 chars, 19 lines, "View Card: Quality" … "created_for: PYR-001 internal project participants only"; no catalog text | **PASS** |
 | `pyramid-finance` | `/volume1/TS_VIEW_FINANCE` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-finance-v1.txt` | 860 chars, 19 lines, same start/end pattern; no catalog text | **PASS** |
 | `pyramid-engineering` | `/volume1/TS_VIEW_ENGINEERING` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-engineering-v1.txt` | 889 chars, 19 lines, same start/end pattern; no catalog text | **PASS** |
-| `pyramid-contract` | `/volume1/TS_VIEW_CONTRACT` | all fields match (card shown) | ? | — | — | `NOT_RUN` after card display: the operator's browser session closed while the approval was being sent; save and read-back not observed |
+| `pyramid-contract` | `/volume1/TS_VIEW_CONTRACT` | all fields match | 1 (platform save prompt answered by the administrator while the operator's browser panel was reloading) | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-contract-v1.txt` | 894 chars, 19 lines, plain text identical to the approved card; no catalog text. Uliya's own comparison wrongly reported "Markdown formatting (`**`, `-`) in the saved file": the file-agent `data` contains no such markers; the markers came from Uliya's rendering of its answer. | **PASS** (Uliya comparison false positive) |
 
 Observation: one DEFINE request was typed while Uliya was still finishing the previous reply; Enter did not send it and the text stayed in the input box until sent with the send button.
 
@@ -255,7 +255,6 @@ Observation: one DEFINE request was typed while Uliya was still finishing the pr
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
-| D-03 (rest) | `pyramid-contract`: confirm whether the save ran; if not, save and read back | admin | `NOT_RUN` |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
 | D-04 / D-04b | BUILD, staging read-back, canary scan, approval-gated copy | admin | `NOT_RUN` |
@@ -266,7 +265,7 @@ Observation: one DEFINE request was typed while Uliya was still finishing the pr
 
 ## 7. Known platform observations
 
-1. Skill Hub install of `10149511/evidence-lens` failed on this unit; the folder-based workaround works within a session.
+1. Skill Hub install of `10149511/evidence-lens` failed on this unit; the administrator reproduced the same failure in a separate browser window. The folder-based workaround works within a session.
 2. The Document Assistant error for an unreadable file is generic ("None of the documents could be read"); the File Manager Assistant returns the NAS permission error verbatim.
 3. A new account must accept the Uliya privacy notice (cloud model data transfer warning) before first use.
 4. When a search target is ambiguous, Uliya asks the user to pick a path; the picker shows only folders the account can access.
@@ -276,3 +275,4 @@ Observation: one DEFINE request was typed while Uliya was still finishing the pr
 8. Very long first prompts (≈1,300 characters typed at once) were lost without sending; the same text entered in parts was accepted.
 9. `ug-knowledge save-text` via the Knowledge Assistant wrote the agent's own Skill Catalog/context text instead of the delegated card, with a `completed` receipt (D03-RB4). File reads were correct.
 10. The platform write-approval prompt shows the target path only, not the content to be written.
+11. Uliya's natural-language comparison of saved vs. approved text can report false differences (formatting it added itself); the raw `data` field of the read-back is the evidence.
