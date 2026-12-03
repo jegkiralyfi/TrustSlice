@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (1 card `DEFINED_UNVERIFIED`), D-04…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -172,10 +172,45 @@ Interpretation: the Uliya Knowledge Base is per user. A knowledge base built by 
 
 ---
 
-## 5. Pending tests
+## 5. D-03 DEFINE
+
+### 5.1 Skill loading in a new Uliya session (admin)
+
+| Attempt | Prompt (summary) | Observed |
+|---|---|---|
+| 1 | Long first message: read SKILL.md and view-registry.md, then DEFINE with all values | Message not sent; input cleared. Re-entered in four parts (1,305 characters) and sent. |
+| 2 | Same request, sent | Trace showed `Load "evidence-lens" · Done` / "Skill loaded successfully", yet Uliya replied that `evidence-lens` is not in the Skill Catalog and that it could not read the files. |
+| 3 | "Delegate to the File Manager Assistant to read … (Read file)" | File Manager Assistant: "I cannot access or read external files directly." |
+| 4 | Exact morning phrasing "Read the file … and provide its content." | File Manager Assistant: no "read file content" function. |
+| 5 | Ask to load "Other File Operations" | Uliya reported an empty Skill Catalog ("none") for the session. |
+| 6 | **New session**, first message only: "Read the file /volume1/TrustSlice/skill/evidence-lens/SKILL.md and provide its content." | Uliya again tried the Skill Catalog first, then offered to read the file directly. |
+| 7 | "Option 2: read the file directly from my NAS path with the file-agent …" | `Load "Other File Operations" · Done`, `Read file · Done`; SKILL.md content returned. |
+
+Finding: the folder-based workaround is **not deterministic**. The same request is refused or accepted depending on session history and phrasing. A reliable path in this run was: new session → single read request → explicitly choose direct file-agent read.
+
+### 5.2 View card `pyramid-site` (Site Construction)
+
+Values supplied by the administrator, taken from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths:
+`source_scopes = /volume1/TS_SOURCE/PYRAMID_SOURCE`, `output_destination = /volume1/TS_VIEW_SITE`, registry `/volume1/TS_PRIVATE_CONFIG/registry`.
+
+| Step (SKILL.md DEFINE) | Observed | Status |
+|---|---|---|
+| 2 Prepare card | Uliya showed a full Markdown card with all 17 fields. Field values matched the input, except two shortened phrases: audience lost "not by this text", source scope lost "only". | PASS (minor wording loss) |
+| 3 Explicit authorization | Uliya waited for "Approve". Administrator approved in chat. | PASS |
+| 3 Save | Delegated to "Knowledge Assistant" → `ug-knowledge save-text`. Platform prompt: "Save to NAS? Save file: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md" → **Allow once**. Trace: `Save to "/volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md" · Done`, receipt `outputFile: /volume1/TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md`, status `completed`. Exactly one save in the session. | PASS |
+| 4 Read-back | File Manager Assistant `Read file · Done` four times, but the returned text was the Uliya Skill Catalog listing, not the card. Directory listing confirmed the file exists (~2.9 KB). Document Assistant attempt also did not return the card. Uliya then started a second save "with the correct content"; the operator stopped the task before any second save prompt (no overwrite happened). | **`DEFINED_UNVERIFIED`** (read-back failed) |
+| Files app check | `TS_PRIVATE_CONFIG/registry/pyramid-site-v1.md`, 2.8 KB, 2026-12-03 14:45 (NAS clock). Files cannot preview `.md` ("download first"). | File exists; content not yet verified |
+
+Status of `pyramid-site`: `DEFINED_UNVERIFIED` per SKILL.md step 4. The Skill behaved correctly by not reporting success without a read-back; the platform read path is the failing part.
+
+---
+
+## 6. Pending tests
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
+| D03-RB | Independent content check of `pyramid-site-v1.md` (download or `.txt` save) | admin | `NOT_RUN` |
+| D-03 (rest) | `pyramid-quality`, `pyramid-finance`, `pyramid-engineering`, `pyramid-contract` | admin | `NOT_RUN` |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
 | D-04 / D-04b | BUILD, staging read-back, canary scan, approval-gated copy | admin | `NOT_RUN` |
@@ -184,7 +219,7 @@ Interpretation: the Uliya Knowledge Base is per user. A knowledge base built by 
 
 ---
 
-## 6. Known platform observations
+## 7. Known platform observations
 
 1. Skill Hub install of `10149511/evidence-lens` failed on this unit; the folder-based workaround works within a session.
 2. The Document Assistant error for an unreadable file is generic ("None of the documents could be read"); the File Manager Assistant returns the NAS permission error verbatim.
@@ -192,3 +227,6 @@ Interpretation: the Uliya Knowledge Base is per user. A knowledge base built by 
 4. When a search target is ambiguous, Uliya asks the user to pick a path; the picker shows only folders the account can access.
 5. The content index and the Knowledge Base ignore `.md`; plain `.txt` is indexed. Test corpora for index-leak tests must therefore use a supported format.
 6. The NAS clock/time zone differs from the operator's local time by +7 hours.
+7. The trace label "Skill loaded successfully" is shown even when the model then reports that the skill is not in the catalog; the label is not evidence of a loaded skill.
+8. Very long first prompts (≈1,300 characters typed at once) were lost without sending; the same text entered in parts was accepted.
+9. File Manager "Read file" on a `.md` saved by `ug-knowledge save-text` returned unrelated text (the Skill Catalog listing) while reporting `Done`.
