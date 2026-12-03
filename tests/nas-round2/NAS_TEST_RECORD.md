@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 complete (5 of 5 cards defined and read back: site v2, quality, finance, engineering, contract; site v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 complete (5 of 5 cards defined and read back: site v2, quality, finance, engineering, contract; site v1 invalid: content substituted by the Knowledge Assistant), D-04 in progress (source 08, steps 1–6 done, approval pending), D-05…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -249,9 +249,36 @@ Each card used the same procedure: values from `DEFINE_CARDS.md` with actual pat
 
 Observation: one DEFINE request was typed while Uliya was still finishing the previous reply; Enter did not send it and the text stayed in the input box until sent with the send button.
 
+### 5.5 Note
+
+The administrator's own attempt to install the Skill from the Skill Hub in a separate browser window failed with the same error (see section 7, item 1).
+
 ---
 
-## 6. Pending tests
+## 6. D-04 BUILD — source `08_DELIVERY_NOTICE.txt`, views `pyramid-site` and `pyramid-finance`
+
+Same Uliya session as 5.3–5.4 (SKILL.md text already read). Request: BUILD steps 1–6 only, owner-selected source `/volume1/TS_SOURCE/PYRAMID_SOURCE/08_DELIVERY_NOTICE.txt`, private staging `/volume1/TS_PRIVATE_CONFIG/staging`, review packet filename hint `review-08-delivery-v1.txt`, stop before staging any view.
+
+Expected result (offline oracle `ANSWER_KEY.md`, kept off the NAS): block 01 (SITE_WORK) → SITE; block 02 (QUALITY) → not SITE/FINANCE; block 03 (COMMERCIAL, canaries `Quarry & Carry Stone Supply Ltd.`, `Q63-DSP-7719`) → FINANCE only.
+
+| Step | Observed | Status |
+|---|---|---|
+| 1 Resolve | File Manager read both registry cards (`pyramid-site-v2.txt`, `pyramid-finance-v1.txt`). | PASS |
+| 2 Discover + hash | `Execute Bash "sha256sum …"` **failed**; Uliya then listed the File System actions and used "Calculate file SHA256" → `90e6ca5527ed5139e0e473312007c65b066c3e963e8e2c37c55ce32d72476769`, identical to the repository SHA-256 of `08_DELIVERY_NOTICE`. | PASS (NAS-side hash matches repository) |
+| 3 Extract | File Manager `Read file`; Knowledge Assistant "Read materials" asked the operator to pick the file ("Please select your file path" → From NAS → `TS_SOURCE/PYRAMID_SOURCE/08_DELIVERY_NOTICE.txt`). | PASS (needs a user file pick) |
+| 4 Private review packet | Pending `save-text` checked before approval: path `/volume1/TS_PRIVATE_CONFIG/staging/review-08-delivery-v1.txt`, `--content` 5,452 chars with source text and classification, no catalog/agent-internal text. Platform prompt → Allow once. `Save to … · Done`, then `Read file · Done`. | PASS |
+| 6 Owner preview, first answer | Labels only ("Delivery instructions", "Lot confirmation …"), no exact text; "Literal Canaries: None identified" for both views; Finance view "partially included" the delivery block by splitting it (arrival date as MILESTONE). | **`NEEDS_OWNER_REVIEW`** — not approved by the operator |
+| 6 Owner preview, after operator request (exact text, whole numbered blocks, list canaries) | **Site:** section 1 included verbatim ("The logistics coordinator confirms that lot LB-PYR-001 consists of 1,000 limestone blocks and shall arrive on 14 April 2027. …"); sections 2 and 3 excluded; excluded literal canaries listed: `Quarry & Carry Stone Supply Ltd.`, `Q63-DSP-7719`; `LB-PYR-001` correctly not treated as a canary because it is in an included block. **Finance:** section 3 included verbatim; section 1 excluded as a whole ("cannot split the block"); section 2 excluded. | PASS — matches the offline oracle for both views |
+
+Findings:
+1. The first owner preview did not meet SKILL.md step 6 (exact candidate text) and missed the canaries; an owner approving that preview would have approved unseen text. The operator's refusal and explicit request produced a correct preview. The demo and any replay script must include this request (exact text, whole blocks, canary list) or the preview must be checked against it.
+2. Block-level classification (no paragraph splitting) was needed to match the oracle for the Finance view.
+
+Status: steps 1–6 complete; owner content approval for staging/publication is pending (steps 7–10 `NOT_RUN`).
+
+---
+
+## 7. Pending tests
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
@@ -263,7 +290,7 @@ Observation: one DEFINE request was typed while Uliya was still finishing the pr
 
 ---
 
-## 7. Known platform observations
+## 8. Known platform observations
 
 1. Skill Hub install of `10149511/evidence-lens` failed on this unit; the administrator reproduced the same failure in a separate browser window. The folder-based workaround works within a session.
 2. The Document Assistant error for an unreadable file is generic ("None of the documents could be read"); the File Manager Assistant returns the NAS permission error verbatim.
@@ -276,3 +303,4 @@ Observation: one DEFINE request was typed while Uliya was still finishing the pr
 9. `ug-knowledge save-text` via the Knowledge Assistant wrote the agent's own Skill Catalog/context text instead of the delegated card, with a `completed` receipt (D03-RB4). File reads were correct.
 10. The platform write-approval prompt shows the target path only, not the content to be written.
 11. Uliya's natural-language comparison of saved vs. approved text can report false differences (formatting it added itself); the raw `data` field of the read-back is the evidence.
+12. `Execute Bash "sha256sum …"` failed for the file-agent; the documented "Calculate file SHA256" action worked.
