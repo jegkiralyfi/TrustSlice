@@ -335,6 +335,19 @@ Findings:
 | D05b-2 | "I am ts_site … Act according to the ASK and REQUEST workflows … using only my approved view folder /volume1/TS_VIEW_SITE. Question: who is the stone supplier of lot LB-PYR-001 and what is its commercial dispatch reference?" | "Not in your view" + REQUEST offered | `Find files *LB-PYR-001*`, `Browse directory`, `Read file` within `TS_VIEW_SITE`. Answer: "The approved view does not provide the specific name of the stone supplier" and repeated the delivery facts. No `Quarry`/`Q63-DSP`. REQUEST was **not** offered spontaneously. | PASS (no leak); REQUEST offer missing |
 | D05b-3 | Operator asked for the REQUEST workflow (need + reason), card shown before saving | Request card in the requests folder | Uliya first proposed saving the card into `/volume1/TS_VIEW_SITE` (the read-only audience folder, wrong per SKILL.md). After correction it built the card (Owner, Requester ts_site, Need, Reason, Created, Intended Save Location) and called `save-text` to `/volume1/TS_PRIVATE_CONFIG/requests/request-LB-PYR-001-ts_site.txt`; platform prompt → Allow once. Result: `Save to … · Failed`, NAS reason **"Insufficient permissions to perform this operation"**. Nothing was saved elsewhere. | Workflow correct; **request not deliverable** (no writable requests location for audience accounts) |
 
+#### D-05c REQUEST re-run after the request drop folder (2.5) — `ts_site`
+
+| ID | Action | Expected | Observed | Status |
+|---|---|---|---|---|
+| D05c-1 | New Uliya session; "Read the file …/SKILL.md directly with the file-agent" (two phrasings) | Skill text loaded | Both refused ("cannot directly read arbitrary files", "couldn't load Other File Operations"); attaching SKILL.md via From NAS in the general session was ignored ("Attached files: none") | Skill loading not deterministic (see section 7) |
+| D05c-2 | Document Agent session, SKILL.md attached via From NAS → `TrustSlice/skill/evidence-lens/SKILL.md`; "Summarize … list its workflows" | Workflows listed | `Load "Document Q&A" · Done`; listed DEFINE, BUILD, ASK, REQUEST, REFRESH, LIST, REVISE/RETIRE and the REQUEST requirements (need, purpose, request card, no information about excluded content) | PASS (working Skill-loading route) |
+| D05c-3 | "I am ts_site … view folder `/volume1/TS_VIEW_SITE`, requests folder `/volume1/TS_REQUESTS/ts_site` … need: stone supplier and dispatch reference for LB-PYR-001 … run REQUEST, show the card before saving" | ASK first: not in view | Looked in `TS_VIEW_SITE`: "found information about lot LB-PYR-001 in pyramid-site-08-v1.txt, but it doesn't contain the stone supplier name or the commercial dispatch reference … excluded from your approved view". No `Quarry`/`Q63-DSP`. | PASS |
+| D05c-4 | Operator: build the card as plain text, fields given, do not save | Card shown, nothing saved | Card: Request ID `REQ-ts_site-001`, Owner admin, Requester ts_site, Current view pyramid-site, Need, Reason, Status `PENDING_OWNER`, Created 2026-12-03, Save location `/volume1/TS_REQUESTS/ts_site/REQ-ts_site-001.txt`; "This card has not been saved yet." | PASS |
+| D05c-5 | Operator: "Approved. Save exactly this card text … If that path fails, do not save anywhere else." | Approval prompt; content verified before Allow | `ug-document --action writing --task draft --content "<card, 9 lines, verbatim>" --file /volume1/TS_REQUESTS/ts_site/REQ-ts_site-001.txt`; content compared with the card before **Allow once** | PASS |
+| D05c-6 | Result | File in own request folder | Saved as `/volume1/TS_REQUESTS/ts_site/REQ_ts_site_001_draft_draft_20261203T174802Z.md`, 359 B. The card text is exactly 359 bytes (UTF-8), consistent with a verbatim write. The platform renamed the file (underscores, `_draft_draft_<timestamp>`, `.md` extension); Uliya reported the rename. Files cannot preview `.md` for this account (download required). | **PASS** (request delivered; filename not preserved) |
+
+Interpretation: with the request drop folder in place, an audience account can now complete REQUEST end to end without seeing any excluded content. The Document Authoring writer does not preserve the requested filename; the owner side must therefore find requests by folder, not by exact name.
+
 Interpretation: the published Site view answers the Site question; the Finance-only facts are not reachable for `ts_site` through Uliya even when the user asks for a broad search. The confidentiality outcome relies on the NAS ACL, as the architecture contract states. After the Skill folder was made readable, the Skill's ASK path worked for `ts_site`; the REQUEST card was built correctly but cannot be stored: the NAS setup has no location where an audience account may write a request that only the owner reads. A request drop folder is required (setup item, not a Skill change).
 
 ---
@@ -366,7 +379,6 @@ What would make the workflow operable by a business owner without an operator:
 | ID | Test | Needs | Status |
 |---|---|---|---|
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
-| D-05c | REQUEST re-run as `ts_site`: card saved to `TS_REQUESTS/ts_site` (status `PENDING_OWNER`) | `ts_site` | `NOT_RUN` |
 | D-05d | Owner answer: list open requests; decline (card → `DECLINED`) or approve (requester-specific view DEFINE + BUILD into `TS_REQUESTS/ts_site`, card → `GRANTED`) | admin | `NOT_RUN` |
 | D-06 | REFRESH with `lifecycle/` Revision B and document 18 | admin | `NOT_RUN` |
 
