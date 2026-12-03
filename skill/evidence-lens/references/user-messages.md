@@ -9,7 +9,7 @@ Status codes are for receipts and tests. People see a plain sentence. Use the us
 | `VIEW_EXPIRED` | The *Auditor* view expired on *date*. The document owner can renew it. |
 | `STALE` | The source changed after this view was reviewed. Answers may be out of date until the owner reviews it again. |
 | `NEEDS_REVIEW` | This passage mixes information for different teams, so it is held back until the owner decides. |
-| `FIDELITY_MISMATCH` | The extracted text differs from the original wording. Please choose the original, exclude it, or accept your own edit. |
+| `FIDELITY_MISMATCH` | The extracted text differs from the original wording. Please select the exact original wording or exclude the passage. An edited paraphrase is not a verbatim extract. |
 | `LEAK_RISK` | This passage might let a reader work out something the view leaves out. Please check it. |
 | `CANARY_LEAK` | A forbidden value was detected before publication. The private staged file was blocked. If a copied audience file exists, it may have been exposed: the NAS administrator must restrict or remove it immediately. |
 | `waiting_approval` | Waiting for your approval in UGREEN. Nothing is saved yet. |

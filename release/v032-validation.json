@@ -1,0 +1,266 @@
+{
+  "version": "0.3.2",
+  "baseline": "6ddca8f12cecceca1d585059d12493f3ba44257e",
+  "files": 13,
+  "uncompressed_bytes": 78903,
+  "zip_bytes": 80629,
+  "zip_format": "stored ZIP; UTF-8; SKILL.md at root",
+  "checks": [
+    {
+      "name": "stable skill name",
+      "ok": true
+    },
+    {
+      "name": "description limit",
+      "ok": true
+    },
+    {
+      "name": "all baseline references retained",
+      "ok": true
+    },
+    {
+      "name": "eight baseline references unchanged",
+      "ok": true
+    },
+    {
+      "name": "original workflow retained",
+      "ok": true
+    },
+    {
+      "name": "all references directly linked",
+      "ok": true
+    },
+    {
+      "name": "only permitted Markdown paths",
+      "ok": true
+    },
+    {
+      "name": "operations and gates retained",
+      "ok": true
+    },
+    {
+      "name": "public footer correction",
+      "ok": true
+    },
+    {
+      "name": "size SKILL.md",
+      "ok": true
+    },
+    {
+      "name": "size references/architecture-contract.md",
+      "ok": true
+    },
+    {
+      "name": "size references/integrity-checks.md",
+      "ok": true
+    },
+    {
+      "name": "size references/lifecycle.md",
+      "ok": true
+    },
+    {
+      "name": "size references/request-workflow.md",
+      "ok": true
+    },
+    {
+      "name": "size references/round2-validation.md",
+      "ok": true
+    },
+    {
+      "name": "size references/source-formats.md",
+      "ok": true
+    },
+    {
+      "name": "size references/user-messages.md",
+      "ok": true
+    },
+    {
+      "name": "size references/validation.md",
+      "ok": true
+    },
+    {
+      "name": "size references/view-registry.md",
+      "ok": true
+    },
+    {
+      "name": "size references/worked-example.md",
+      "ok": true
+    },
+    {
+      "name": "size references/operation-contract.md",
+      "ok": true
+    },
+    {
+      "name": "size references/guided-setup-recovery.md",
+      "ok": true
+    },
+    {
+      "name": "package limits",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header SKILL.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC SKILL.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content SKILL.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/architecture-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/architecture-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/architecture-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/integrity-checks.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/integrity-checks.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/integrity-checks.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/lifecycle.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/lifecycle.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/lifecycle.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/request-workflow.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/request-workflow.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/request-workflow.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/round2-validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/round2-validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/round2-validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/source-formats.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/source-formats.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/source-formats.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/user-messages.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/user-messages.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/user-messages.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/validation.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/view-registry.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/view-registry.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/view-registry.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/worked-example.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/worked-example.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/worked-example.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/operation-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/operation-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/operation-contract.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP local header references/guided-setup-recovery.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP CRC references/guided-setup-recovery.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP content references/guided-setup-recovery.md",
+      "ok": true
+    },
+    {
+      "name": "ZIP directory offset",
+      "ok": true
+    }
+  ],
+  "official_checker": "NOT_RUN",
+  "nas_runtime": "NOT_RUN",
+  "catalog_rating": "NOT_RUN",
+  "note": "Structural and archive checks only. Eight original references unchanged; two corrected; complete original operation contract moved to a mandatory reference."
+}

@@ -54,7 +54,7 @@ Everything below is invented. The company names, amounts and dates are synthetic
 
 **`example-finance`**: §1, §4, §5, §6 verbatim; §2 and §3 excluded.
 
-Every view file ends with a footer line, for example `View example-sales · v1 · owner_review_once · reviewed 2026-11-15 · source SYNTH-CONTRACT-01 (hash on file)`.
+Every view file ends with a non-sensitive footer line (original source path and hash remain in the protected receipt), for example `View example-sales · v1 · owner_review_once · reviewed 2026-11-15 · approved passage §2`.
 
 ## 4. Expected answers (ASK in a fresh session)
 
