@@ -2,7 +2,7 @@
 
 Runbook: `skill/evidence-lens/references/round2-validation.md`
 Fixture set: `tests/pyramid-project/` (Grand Point pyramid) and `tests/synth-contract-01/`
-Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (`pyramid-site` v2 defined and read back; v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
+Record status: **in progress** — D-01 partial, D-02 run (`PASS_ACL`, no `INDEX_LEAK` observed in Universal Search, Uliya agents or Knowledge Base), D-03 in progress (4 of 5 cards defined and read back: site v2, quality, finance, engineering; contract pending; site v1 invalid: content substituted by the Knowledge Assistant), D-04…D-06 `NOT_RUN`.
 
 All results below are observed on the real NAS. Anything not observed is marked `NOT_RUN`. No credentials are recorded.
 
@@ -236,13 +236,26 @@ Status of `pyramid-site` v2: **defined and read back** (`PASS_WORKFLOW` for DEFI
 
 Operator rule derived from this run: before allowing a platform save prompt, check the `--content` argument of the pending `save-text` call in the trace; the prompt itself shows only the path.
 
+### 5.4 Remaining four cards (same session as 5.3)
+
+Each card used the same procedure: values from `DEFINE_CARDS.md` with actual paths, full card shown by Uliya, administrator approval in chat, operator check of the pending `save-text --content` (card text only, no catalog or agent-internal text), platform prompt "Save to NAS?" → Allow once, file-agent read-back.
+
+| view_id | Output destination | Card vs. input | Saves | `outputFile` | Read-back | Status |
+|---|---|---|---|---|---|---|
+| `pyramid-quality` | `/volume1/TS_VIEW_QUALITY` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-quality-v1.txt` | 851 chars, 19 lines, "View Card: Quality" … "created_for: PYR-001 internal project participants only"; no catalog text | **PASS** |
+| `pyramid-finance` | `/volume1/TS_VIEW_FINANCE` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-finance-v1.txt` | 860 chars, 19 lines, same start/end pattern; no catalog text | **PASS** |
+| `pyramid-engineering` | `/volume1/TS_VIEW_ENGINEERING` | all fields match | 1 | `/volume1/TS_PRIVATE_CONFIG/registry/pyramid-engineering-v1.txt` | 889 chars, 19 lines, same start/end pattern; no catalog text | **PASS** |
+| `pyramid-contract` | `/volume1/TS_VIEW_CONTRACT` | all fields match (card shown) | ? | — | — | `NOT_RUN` after card display: the operator's browser session closed while the approval was being sent; save and read-back not observed |
+
+Observation: one DEFINE request was typed while Uliya was still finishing the previous reply; Enter did not send it and the text stayed in the input box until sent with the send button.
+
 ---
 
 ## 6. Pending tests
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
-| D-03 (rest) | `pyramid-quality`, `pyramid-finance`, `pyramid-engineering`, `pyramid-contract` | admin | `NOT_RUN` |
+| D-03 (rest) | `pyramid-contract`: confirm whether the save ran; if not, save and read back | admin | `NOT_RUN` |
 | D02-B3 | Repeat B2 for one more account (`ts_finance`) | `ts_finance` | `NOT_RUN` |
 | D-03 | DEFINE five view cards from `tests/pyramid-project/offline_oracle/DEFINE_CARDS.md` with actual paths | admin | `NOT_RUN` |
 | D-04 / D-04b | BUILD, staging read-back, canary scan, approval-gated copy | admin | `NOT_RUN` |
