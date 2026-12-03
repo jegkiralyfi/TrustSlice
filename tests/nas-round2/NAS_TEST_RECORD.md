@@ -295,7 +295,29 @@ Findings:
 
 ---
 
-## 7. Pending tests
+## 7. Operability finding
+
+The DEFINE and BUILD runs above succeeded, but only with an expert operator correcting the platform at several points. A typical SME owner could not have performed these corrections:
+
+| Where | What the operator had to do | Why |
+|---|---|---|
+| Skill loading | Try seven phrasings; finally open a new session, send a single read request, then explicitly choose direct file-agent reading | Skill Hub install fails; the folder workaround is not deterministic |
+| Every write | Read the pending `save-text --content` argument in the trace before answering the platform prompt | The prompt shows only the path |
+| Every copy | Read `cpmv` source/destination from the trace | The prompt says only "Please confirm this action." |
+| DEFINE v1 | Detect that the saved file held the Knowledge Assistant's own context instead of the card | `save-text` substituted the content and returned `completed` |
+| BUILD preview | Reject a label-only preview without canaries and request exact text in whole blocks | First preview did not meet SKILL.md step 6 |
+| BUILD copy | Redirect the copy to the File Manager Assistant | Orchestrator first chose an expert without `cpmv` |
+| Read-back review | Compare the raw `data` field instead of Uliya's summary | Uliya reported a false formatting difference |
+
+What the Skill's rules achieved: every one of these failures was either caught (read-back exposed the substituted content; canary scan; exact-text requirement) or contained (`PUBLISH_BLOCKED` instead of an audience fallback). The policy layer is sound; the execution layer currently relies on operator expertise.
+
+What would make the workflow operable by a business owner without an operator:
+1. Platform: show the content to be written (and source/destination for copies) in approval dialogs.
+2. Platform: a deterministic `save-text` that cannot replace the requested content.
+3. Platform: reliable Skill installation from the Skill Hub, or a supported local-folder install.
+4. Product direction (outside this Markdown Skill): a small deterministic verifier on the NAS (for example a container) that computes hashes, scans canaries and compares bytes without a language model, so that the owner only sees the exact text and an approve/decline decision.
+
+## 8. Pending tests
 
 | ID | Test | Needs | Status |
 |---|---|---|---|
@@ -307,7 +329,7 @@ Findings:
 
 ---
 
-## 8. Known platform observations
+## 9. Known platform observations
 
 1. Skill Hub install of `10149511/evidence-lens` failed on this unit; the administrator reproduced the same failure in a separate browser window. The folder-based workaround works within a session.
 2. The Document Assistant error for an unreadable file is generic ("None of the documents could be read"); the File Manager Assistant returns the NAS permission error verbatim.
