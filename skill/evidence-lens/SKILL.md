@@ -94,4 +94,4 @@ Run [Validation scenarios](references/validation.md) and [Round 2 GO/NO-GO](refe
 
 ## Disclosure and removal
 
-Original hackathon functionality: reviewed, exact-passage, purpose-specific knowledge views, controlled requests and lifecycle checks. ChatGPT and Claude assisted with design, drafting and review. No third-party SDK, library, executable, custom API or credentials included. Runtime uses configured Uliya models and registered native experts. Uninstalling the Skill does not delete or revoke NAS files; the administrator manages them.
+Original hackathon functionality: reviewed, exact-passage, purpose-specific knowledge views, controlled requests and lifecycle checks. No third-party SDK, library, executable, custom API or credentials included. Runtime uses configured Uliya models and registered native experts. Uninstalling the Skill does not delete or revoke NAS files; the administrator manages them.

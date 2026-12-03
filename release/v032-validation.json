@@ -2,8 +2,8 @@
   "version": "0.3.2",
   "baseline": "6ddca8f12cecceca1d585059d12493f3ba44257e",
   "files": 13,
-  "uncompressed_bytes": 78903,
-  "zip_bytes": 80629,
+  "uncompressed_bytes": 78841,
+  "zip_bytes": 80567,
   "zip_format": "stored ZIP; UTF-8; SKILL.md at root",
   "checks": [
     {
