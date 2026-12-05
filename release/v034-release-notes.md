@@ -10,3 +10,6 @@ Base v0.3.3 16065ab; approved design commit 40efca3f67944af48ecd62118d75d3996900
 - Uliya UI: typed menus, literal preview, observed native picker/approval, conditional table/symbol/tag after tests. Historical evidence NAS_TEST_RECORD D03 5.3, D04 6/6.1, D05c/d; REHEARSAL 4–5b. Picker triggered by native agent flow, not proven arbitrary Skill UI API. Generic approval dialogs unsafe without trace. No custom buttons/HTML/images or Always allow.
 - Historical source-format, execution, integrity, manual-route and test-independence constraints retained. PR-01..PR-14 plus PR-15 interrupted update and PR-16 scoped discovery; paired performance pilot; all NOT_RUN.
 - No external verifier or API; official checker and NAS runtime NOT_RUN. Profile spec and actual fixture profiles/oracles outside ZIP. Only approved profile files may be uploaded to designated protected locations; expected assignments and answer keys never uploaded.
+
+## Static package validation
+73 static checks passed, 0 failed. 15 Markdown files, 65,669 bytes. Root 776 words vs 3,037 original (25.6%). 43 Pyramid and 5 training oracle literals checked, zero matches. Not functional NAS validation; official checker NOT_RUN.

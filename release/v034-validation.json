@@ -1,0 +1,316 @@
+{
+  "version": "0.3.4",
+  "source_commit": "4d9b3ea20d143b33c1f13417c1ff9962c8fee9ca",
+  "profile_spec_commit": "40efca3f67944af48ecd62118d75d39969003cc0",
+  "scope": "Previously executed static source assertions and ZIP structure/byte checks; not functional tests",
+  "checks": [
+    {
+      "name": "15 Markdown files",
+      "pass": true
+    },
+    {
+      "name": "stable identifier",
+      "pass": true
+    },
+    {
+      "name": "root one-third word target",
+      "pass": true
+    },
+    {
+      "name": "profile scope and precedence",
+      "pass": true
+    },
+    {
+      "name": "recipient canonical Part B",
+      "pass": true
+    },
+    {
+      "name": "profile revision invalidation",
+      "pass": true
+    },
+    {
+      "name": "owner approval and copy barrier",
+      "pass": true
+    },
+    {
+      "name": "source/profile rehash and destination",
+      "pass": true
+    },
+    {
+      "name": "ACL-scoped ASK",
+      "pass": true
+    },
+    {
+      "name": "request separation and no automatic grant",
+      "pass": true
+    },
+    {
+      "name": "all PR-01..PR-16",
+      "pass": true
+    },
+    {
+      "name": "all R01..R15",
+      "pass": true
+    },
+    {
+      "name": "runtime NOT_RUN",
+      "pass": true
+    },
+    {
+      "name": "native UI only",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/ui-kit.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/profile-contract.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/profile-contract.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "43 pyramid and 5 training canaries absent",
+      "pass": true
+    },
+    {
+      "name": "100 files / 10 MB limit",
+      "pass": true
+    },
+    {
+      "name": "local header SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/profile-contract.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/profile-contract.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/ui-kit.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/ui-kit.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "central directory boundary",
+      "pass": true
+    },
+    {
+      "name": "central entry SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/profile-contract.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/ui-kit.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "EOCD",
+      "pass": true
+    }
+  ],
+  "passed": 73,
+  "failed": 0,
+  "files": 15,
+  "uncompressed_bytes": 63691,
+  "zip_bytes": 65669,
+  "root_words": 776,
+  "original_root_words": 3037,
+  "canary_counts": {
+    "pyramid": 43,
+    "training": 5,
+    "hits": 0
+  },
+  "zip_blob": "f60a9682200747b8cdef772a278b4bc8a1fded26",
+  "official_ugreen_checker": "NOT_RUN",
+  "new_nas_runtime": "NOT_RUN",
+  "deterministic_runtime_verifier": "NOT_IMPLEMENTED"
+}
