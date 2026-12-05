@@ -13,3 +13,5 @@ PUBLISH_BLOCKED: A required publication check did not pass. No further release w
 POSSIBLE_EXPOSURE: A write may have reached an unintended destination. Stop and ask the NAS administrator to restrict affected files and investigate.
 waiting_approval: Waiting for native approval; inspect actual arguments. Do not say nothing was written unless observed.
 OWNER_ASSISTED: The owner performed the stated manual Files operation; not native automated Skill success.
+
+PROFILE_UNVERIFIED / policy STALE (consumer): The owner needs to confirm this view before it can be used. Do not reveal private rule or profile details. Use plain status text, not unsupported button UI; see ui-kit.md.

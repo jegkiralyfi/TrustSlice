@@ -17,3 +17,6 @@ Prefer installed Skill after Hub installation verified. For organizer-permitted 
 - Unknown/stale current record: owner refreshes/restricts; no original/private reads in ASK.
 - Uncertain publication/failed post-check: POSSIBLE_EXPOSURE, stop, admin containment.
 Resume only from actual verified files, receipts, hashes, current approvals/ACL. Recheck before any subsequent write.
+
+## Profile setup and bounded sessions
+Establish trusted project/view/granted roots and actual profile index, configured account/destination mapping and consumer CURRENT paths outside Skill. Profiles readable only by intended member and owner. Start fresh session per distinct workflow, not every tool call. Optional safe checkpoints A profile/index, B private review packet, C approved verified stage, D publication receipt, E consumer ASK. Load only mandatory relevant reference at step needed, not all references at start. PROFILE_UNVERIFIED: stop affected member, verify exact actual file/hash/index; no guessed profile or silent partial build. Interrupted profile revision: keep old views and current records restricted until owner verifies new profile/index and rebuilds.
