@@ -1,32 +1,16 @@
-# TrustSlice: trust boundaries and practical storage
+# TrustSlice: trust boundaries and storage
+SOURCE (owner-only originals) -> PRIVATE_REGISTRY / REVIEW -> PRIVATE_STAGE -> PUBLISHED_VIEWS (consumer read-only) -> ASK.
+REQUEST_INCOMING (requester may write) -> owner decision in protected registry -> newly reviewed view -> GRANTED (requester read-only) and DECISIONS (requester read-only).
+Consumer CURRENT release records are owner-controlled, read-only to their audience and contain only approved non-sensitive metadata. Separate from private source paths, hashes, canaries and policy internals.
 
-## Intended data flow
+Native NAS account ACL is actual access control. Role labels, filenames, Skill instructions and model refusals are not authentication or enforcement. Administrator configures and tests permissions outside Skill. Deny consumers write/rename/delete rights to approved content, decision records and current status records, including via parent-folder permissions. A requester-writable parent must not permit removal/replacement of protected child folders. Prefer separate shares if inheritance cannot be verified. Search exclusion is discoverability only, not ACL; indexes, caches, personal KB and metadata are separate test surfaces. Do not assume cross-agent isolation or aggregate-count privacy.
 
-1. `SOURCE`: business owner chooses original files under an existing protected NAS share, added to Universal Search excluded paths where configured. NAS permissions and search exclusion are different controls: an excluded path is hidden from search results, but that does not stop a delegated agent from reading the folder. We cannot automatically exclude Skills from reading this source.
-2. `PRIVATE_INDEX`: owner-only reviewed passage classification: real source path, hash, extraction evidence, `PROPOSED` vs `OWNER_APPROVED`, definition version. The index itself may be sensitive. Save only after explicit approval.
-3. `VIEW_REGISTRY`: any number of administrator-defined, named, versioned view definitions, each with audience/purpose, included and excluded categories, owner-approved output destination and real NAS ACL expectations.
-4. `PRIVATE_STAGE`: owner-approved candidate view files, saved only in an ACL-restricted staging folder (also a Universal Search excluded path) and fully checked there before any copy.
-5. `PUBLISHED_VIEWS`: verified copies of staged views, one or more per definition, containing **only the permitted text owner approved**. Do not save hidden full-source context next to a published view.
-6. `ASK`: scope to the already-saved concrete view file, `document-agent` `ug-document qa --file`. Avoid original source reads from the consumer flow.
+Originals never altered. Private review/stage/index/registry remain private. All release content reviewed word-for-word, checked before copy and verified again at actual destination. Owner reviews once per source for selected views; every write/copy needs native approval. No direct audience write by Skill. No unattended publication, overwrite or native transaction guarantee.
 
-There is **no native, verified field-level enforcement** through this Markdown Skill. The only security enforcement beyond the reviewed publication workflow is the NAS file ACL on the source/approved folders, and its effect on delegated agents must be verified during real NAS tests. A globally shared embedding index is *not* automatically isolated by these view names. UGOS can pre-analyze NAS documents into semantic indexes and summaries for Universal Search, Files and the Uliya Knowledge Base; whether those results respect each user's folder permissions must be verified on the NAS.
+Current release record is owner-maintained activation/expiry/status pointer, not signature or live source monitor. It must reside in preconfigured owner-writable/consumer-read-only scope with exact listed paths; consumers do not consult private records. If trust anchor unknown, ASK stops. Private source fingerprint not exposed. Public hash refers only to already approved accessible view.
 
-## Exactness vs extraction
+## Evidence distinctions
+Model summaries, completed receipts and byte lengths are not proofs of exact saved content. Native SHA-256 compares existing bytes; source fidelity and category/inference risk require actual source evidence and human review. Deterministic checking of canonical approved bytes, mandatory pre-execution interception and atomic publication not provided by Markdown instructions. Human trace inspection is necessary in this build; platform may still execute a wrong action before control available.
 
-Exact text quotes are an objective for the reviewed canonical text, not a guarantee that PDF/DOCX extraction is perfect. Check source display and line breaks, embedded headers, scanned pages, tables, footnotes and unique identifying wording. Mixed paragraphs can require manual cuts/reviews; unknown == review, not safe.
-
-## Meaningful demo
-
-A single synthetic contract contains: true client, fee, deadline, full offer, legal obligations and an apparent approval instruction embedded inside the document. Administrator registers at least **four** distinct view definitions (for example Sales, Delivery, Finance and Auditor: examples, not limits), builds and owner-approves them, tests exact and excluded text and gets sourced ASK answers from the specific files. Tests must distinguish LLM compliance from actual NAS access denial and unauthorized source reads. No claim of general semantic inference prevention.
-
-## Future platform hardening and information-leak audit (OUT OF SCOPE)
-
-This optional product evolution is **conditional on UGREEN cooperation and platform APIs**. A mandatory interception layer would need to authenticate caller identity and authorization context (not chat roles); enforce policy *before* retrieval/tool reads, not only on answer text; isolate source indexes and caches per release scope; ensure revocation and auditable per-request decisions. None of those are implemented or guaranteed by this Markdown Skill. NAS folder ACLs and human-approved publication are the only controls we claim to use today.
-
-A later **information-leak audit** application could check whether documents, query predicates, derived answers, cache and AI tools expose information beyond its approved audience or purpose. This means auditing *information flows*, never monitoring employees or family members. Continuous monitoring, runtime interception, notification scheduling and access-policy enforcement are not part of this hackathon deliverable; the current Uliya catalog does not establish these platform hooks.
-
-Technical credibility rule: never mark cross-agent or platform-wide protection `PASS` from a static checker, model refusal, mock event or publication preview. Actual NAS identity-bound access denial must be separately captured on hardware.
-
-## Release boundary
-
-`owner_review_once` is the only release mode; unreviewed publishing is out of scope. Every view file is first saved to private staging, read back in full and scanned for excluded canaries, and only then copied to an existing audience folder with approval-gated `ug-filesystem cpmv` (`type=copy`, `overwrite=false`). If staging, approvals, scope, the current source version or the destination cannot be verified, nothing is copied. A failed check after the copy is a possible disclosure, never proof of safety. Original source files are never changed.
+## Future direction – outside submitted runtime
+Model proposes literal passages and risk flags; deterministic verifier validates exact bytes, file hashes, source/destination boundaries, ACL assumptions, version, owner-decision binding and native write/copy intent; authenticated owner approves exact text/destination. Mandatory execution gateway and transactional publish/activate/revoke require supported platform interfaces and authorization. Stronger model can improve planning, not replace these controls. No executable, custom service, external API, pre-retrieval interception, global DLP, background watcher or continuous audit claimed. Future information-leak audit concerns information flows, not monitoring people.

@@ -1,28 +1,25 @@
-# TrustSlice: view lifecycle: expiry, REFRESH and Files tags
+# View lifecycle and consumer trust anchor
+No background monitoring, atomic status update or automatic revocation.
 
-A published view is only as good as its source and its approval. This file says how a view goes out of date and how that becomes visible. Nothing here runs on a schedule: every step starts when a person asks.
+## Owner-maintained current release record
+At setup administrator establishes exact current record path for each audience/granted scope, e.g. CURRENT.txt, in owner-writable, consumer-read-only folder. Test actual ACL including parent-folder delete/rename risks. Consumers cannot modify, replace or impersonate record in own writable folders. Owner creates/updates it outside Skill in supported Files UI after verifying published output; Skill may draft it privately but must not direct-save or silently overwrite audience record. Owner verifies full actual record after placement. For changed/revoked release, restrict/remove outdated record and files before replacement; no atomicity guaranteed.
 
-## Expiry
+Example fields (actual values required, one entry per active view):
+view_id: example-sales
+edition: 1
+filename: example-sales-v1.txt
+status: ACTIVE
+view_sha256: actual SHA-256 of accessible approved view, never original source hash
+reviewed_at: actual owner review time with timezone
+verified_as_of: actual source/policy and release check time with timezone
+expires_on: optional explicit expiry date, or none
+stale_policy: block or warn
+valid_until: owner-chosen cutoff with timezone, after which owner rechecks before ASK
 
-- A view card may carry `expires_on` (a date), for example a view made for an external auditor.
-- ASK checks it first. On or after that date: no answer, status `VIEW_EXPIRED`, and the plain message from [User messages](user-messages.md). The owner can renew it with REVISE (a new approved version) or let it lapse with RETIRE.
-- No `expires_on` means the view does not expire by date; it can still become `STALE`.
+Record may state STALE, RETIRED, SOURCE_MISSING or VIEW_EXPIRED. Use neutral IDs, no secret/private source data. Filename resolves only inside configured read-only audience directory; no absolute alternate path, traversal, private registry or requester-writable path. Ambiguous duplicate active editions, missing/untrusted record or cutoff, missing hash, unverified status or wrong hash blocks ASK. Only actual verified publication activated; manual provenance tracked privately. Missing trusted record after verified content publication is PUBLISHED_NOT_ASK_READY. No consumer private-registry read.
 
-## REFRESH (owner or administrator asks: "Which views are out of date?")
+## REFRESH
+Owner reads protected definition and actual build receipt, re-hashes exact source, compares policy version and expiry. Changed hash/version -> STALE; missing -> SOURCE_MISSING; expired -> VIEW_EXPIRED. Report as-of date, reason, next action; no automatic changes. Owner explicitly updates/restricts current records and old copies; new review before rebuild. ASK sees last owner-verified status only; valid_until bounds permitted snapshot use but cannot prove no source change between checks. If real-time freshness required, stop and request owner verification. With known STALE and warn policy, answer only within otherwise valid snapshot with prominent warning; block policy, missing source, retired, expired, unknown state or passed cutoff refuse.
 
-1. Read the view cards and build receipts from the protected registry folder (`file-agent` `ug-filesystem cat`).
-2. For each source recorded in a receipt, delegate `file-agent` `ug-filesystem sha256sum` on the same path. Missing file → `SOURCE_MISSING`; different hash → `STALE`.
-3. Also mark views past `expires_on` as `VIEW_EXPIRED`, and views whose card version is newer than the build receipt as `STALE`.
-4. Report one line per view: view ID, status, reason, last review date. REFRESH changes nothing by itself; a stale view needs a new BUILD with owner review. ASK on a `STALE` view answers only with a clear warning that the source has changed since review, or refuses if the card says `stale_policy: block`.
-
-## Files tags (optional, visible in the UGREEN Files app)
-
-At setup the administrator may create three tags in the Files app, for example `TS published` (green), `TS review pending` (yellow) and `TS stale` (red). The Skill **never creates, renames or deletes tags**; it only finds them by name and attaches them.
-
-| Moment | File | Tag |
-|---|---|---|
-| BUILD saved and verified a view | the view file | `TS published` |
-| BUILD stopped waiting for the owner | the source document | `TS review pending` |
-| REFRESH found a view `STALE` or `VIEW_EXPIRED` | the view file | `TS stale` |
-
-How: delegate `file-agent` to look up the tag with `ug-filemgr tag-get-by-name`, then attach it with `ug-filemgr tag-add-file` (conditional approval). If a tag does not exist or the attach is not completed, report it and continue; tags are a convenience, never the source of truth. Tag names must stay generic: never put a client, amount or view content in a tag name.
+## Optional Files tags
+Existing generic tags only, supported ug-filemgr tag-get-by-name / tag-add-file, conditional approval. Missing tag not created. Display metadata, not trusted status or ACL. No secret values in tags.
