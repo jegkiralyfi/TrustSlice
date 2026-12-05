@@ -23,3 +23,6 @@ Keep Markdown-only, no external runtime/API. New owner-maintained read-only curr
 
 ## Verification boundary
 Official Skill Hub checker and new NAS runtime NOT_RUN. Deterministic verifier not implemented/bundled. Retest D-01–D-07 and R01–R15. Organizer email grants new full test window and extension; it does not explicitly authorize custom executables/API integration. Await confirmed dates and ask about allowed verifier integration separately.
+
+## Package and blind-test separation
+13 Markdown files, 49,032-byte ZIP; 60 static assertions/archive checks passed, 0 failed. These are not functional or security tests. The original training fixture's literal answer key is now in tests/synth-contract-01/offline_oracle/ANSWER_KEY.md, and the Skill worked example contains no actual evaluation secrets. The old pointer inside the unchanged synthetic training source is historical; use the offline oracle outside the NAS. Never upload offline oracles, entire repository, or other release versions to the NAS. Only the selected protected source files and intended Skill package go on the device.
