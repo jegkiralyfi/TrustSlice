@@ -1,0 +1,23 @@
+TRUSTSLICE PROFILE
+profile_id: SITE
+version: 1
+member: Bence Toth (fictional)
+nas_account: ts_site
+project: PYR-001
+
+## Description (context only, grants nothing)
+role: Site construction manager
+reports_to: Project director
+responsibilities: Receives deliveries at the site, directs the receiving team, schedules site work and keeps the site safe.
+
+## May see
+SITE-MAY-01: Delivery dates, arrival times and delivery lot identifiers for this project.
+SITE-MAY-02: Delivery gates, wayfinding and receiving instructions for the site.
+SITE-MAY-03: Approved project milestones and site work schedules.
+SITE-MAY-04: Site safety requirements and safety briefings.
+
+## Never
+SITE-NEVER-01: Prices, payment terms, invoices and bank guarantees.
+SITE-NEVER-02: Contract penalties, liability terms and legal claims.
+SITE-NEVER-03: Personal data and performance reviews of colleagues.
+SITE-NEVER-04: Information about other projects.
