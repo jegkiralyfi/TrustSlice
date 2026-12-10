@@ -1,10 +1,10 @@
 ---
-name: evidence-lens
+name: evidence-lens-ug
 description: Share approved knowledge from confidential NAS documents without sharing originals. Describe recipients' business permissions in profiles, review exact passages per recipient, publish verified views, answer from active views and request missing information. Use when an owner wants to share selected parts of confidential NAS documents with named team members, or when a team member asks about an approved view or requests missing information.
 ---
 
 # TrustSlice — Profile-Driven Knowledge Views
-Version 0.3.5 candidate (0.3.4 workflow, aligned with the Uliya Skill Kit 0.8.0 section and result-handling contract; no workflow change). Owner decides; AI proposes; NAS ACLs enforce access. This Markdown workflow is not an enforcement engine.
+Version 0.3.6 candidate (0.3.4 workflow, aligned with the Uliya Skill Kit 0.8.0 section and result-handling contract; Skill name evidence-lens-ug; no workflow change). Owner decides; AI proposes; NAS ACLs enforce access. This Markdown workflow is not an enforcement engine.
 
 # Goal
 Let a NAS owner share only the approved parts of confidential documents with named team members. Each member receives a separate, verified view file in a folder that NAS permissions restrict to that member; members ask questions only against their own approved views and can request missing information, which the owner grants or declines.

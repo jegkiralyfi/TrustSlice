@@ -20,3 +20,6 @@ Checked with the organizers' Uliya Skill Kit 0.8.0 (`uliya-skill-kit-0.8.0-en.zi
 `static-pass-needs-target-validation`: 0 errors, 1 warning (DELEGATION_WORKFLOW_STATIC_VALIDATION_INCOMPLETE: no machine-readable `delegate --target … --instruction '…'` line; the Skill delegates through the registered experts by description). No line-ending warnings. Result file `kit080/check-v035.json`, run on the extracted ZIP.
 
 ZIP: `TrustSlice_SKILL_v035.zip`, 15 files, 32,919 bytes, SHA-256 `94dfb5ac5be89178c8a5f5fb729aef9c487ca93fb7a912a4fe2b7e01432551e5`. Static check only: no SkillHub upload, installation or NAS execution is proven by it.
+
+## v0.3.6
+Only change: SKILL.md frontmatter `name: evidence-lens-ug` (Skill Hub code after the original `evidence-lens` listing was removed) and version line. Kit 0.8.0 result on the extracted ZIP in a directory named `evidence-lens-ug`: `static-pass-needs-target-validation`, 0 errors, 1 non-blocking warning, no line-ending warnings (`kit080/check-v036.json`).
