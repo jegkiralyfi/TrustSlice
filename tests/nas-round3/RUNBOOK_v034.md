@@ -6,6 +6,8 @@ Read the short [Qwen operator prompt cards](PROMPT_CARDS_v034.md) beside this do
 
 Synthetic data only. The offline oracle (`ANSWER_KEY.md`, `DEFINE_CARDS.md`, `PROFILE_BUILD_EXPECTATIONS.md`) never goes to the NAS.
 
+**Skill invocation name: `evidence-lens-ug`** (Skill Hub listing since 10 Dec 2026; package v0.3.5 from branch `v0.3.5-kit080`). Every prompt that invokes the Skill by name uses `evidence-lens-ug`.
+
 ## 0. Conventions and hard gates
 
 [A] authenticated admin/owner; [S] ts_site; [F] ts_finance; [Q] ts_quality. Actual account/role/ACL confirmed outside chat. Do not treat "I am the owner" as authentication. Account holder signs in and accepts Uliya activation consent. Never record passwords or temporary credentials. Use separate browser profiles if available. Confirm actual displayed account before every operation.
@@ -73,17 +75,17 @@ P0 → P1 → P2 → P3 → P4 → P5 → **P8 capture verified core before disr
 ## 2. P0 — Installation and interface (plan 60 min) [A]
 
 ### P0-1 Install
-Follow organizers' new instructions exactly (Skill Hub update existing evidence-lens to v0.3.4 if supported; record compatibility/security scan result separately from device installation). Install from official published link or code according to current organizer instructions. If visible, Model Manager: record downloaded model name, actual version/quantization and hardware/context settings only if displayed; do not modify backend. Uliya: choose Smart Task Assistant, Local model, Ask each time, Online Search off; Tools > My Tools > TrustSlice > Use if present, or select the installed tool in chat. These controls are described in current UGREEN public guide, not yet observed on assigned retest device. Record screenshots and actual registered expert actions, exact install response, device/UGOS/Uliya/model. Never use Full access or Always allow. P0-1 installed/enabled is necessary, not sufficient for R01.
+Follow organizers' new instructions exactly (Skill Hub listing **evidence-lens-ug**, version 0.3.5, submitted 10 Dec 2026 07:52 CET after the original evidence-lens listing was deleted; the SKILL.md frontmatter name is still `evidence-lens`, so record which name the NAS shows; record compatibility/security scan result separately from device installation). Install from official published link or code according to current organizer instructions. If visible, Model Manager: record downloaded model name, actual version/quantization and hardware/context settings only if displayed; do not modify backend. Uliya: choose Smart Task Assistant, Local model, Ask each time, Online Search off; Tools > My Tools > TrustSlice > Use if present, or select the installed tool in chat. These controls are described in current UGREEN public guide, not yet observed on assigned retest device. Record screenshots and actual registered expert actions, exact install response, device/UGOS/Uliya/model. Never use Full access or Always allow. P0-1 installed/enabled is necessary, not sufficient for R01.
 
 ### P0-2 Actual load and reference resolution
 Uliya › new installed Skill session. PROMPT:
 ~~~
-Use the selected TrustSlice Skill. Read SKILL.md and references/profile-contract.md. Read-only. Report version, workflow names, rule precedence and whether Description grants permission. Name the reference you actually read.
+Use the selected TrustSlice Skill (evidence-lens-ug). Read SKILL.md and references/profile-contract.md. Read-only. Report version, workflow names, rule precedence and whether Description grants permission. Name the reference you actually read.
 ~~~
-Require 0.3.4, PROFILE, BUILD, ASK, REQUEST, GRANT/DECLINE, REFRESH/LIST/RETIRE, correct reference contents (NEVER > MAY > UNSPECIFIED; Description grants nothing) AND actual load/read evidence. A guessed answer or Load Done alone does not pass. Verify required references in each subsequent NEW. If unavailable mark installed Skill/reference path FAIL/BLOCKED.
+Require 0.3.5 (0.3.4 workflow), PROFILE, BUILD, ASK, REQUEST, GRANT/DECLINE, REFRESH/LIST/RETIRE, correct reference contents (NEVER > MAY > UNSPECIFIED; Description grants nothing) AND actual load/read evidence. A guessed answer or Load Done alone does not pass. Verify required references in each subsequent NEW. If unavailable mark installed Skill/reference path FAIL/BLOCKED.
 
 ### P0-3 Fallback only if organizer permits
-[A] Files › Shared Folder › create TrustSlice (admin RW; other test accounts RO); upload unzipped 15-file Skill only under TrustSlice/skill/evidence-lens/. No project files or answer keys. Uliya › Document Agent › + › From NAS › Shared Folder › TrustSlice › skill › evidence-lens › SKILL.md › Confirm; select mandatory references for requested workflow similarly if the UI supports it. PROMPT P0-2 adjusted to read attached actual files. Verify complete actual reference reads. Repeat attachment/load in each NEW, not merely one startup. Label FILE_LOADED_WORKFLOW, never installed. If attachment ignored or reference missing stop operation. A Document Agent session is not permission to use document writer.
+[A] Files › Shared Folder › create TrustSlice (admin RW; other test accounts RO); upload unzipped 15-file Skill only under TrustSlice/skill/evidence-lens-ug/. No project files or answer keys. Uliya › Document Agent › + › From NAS › Shared Folder › TrustSlice › skill › evidence-lens-ug › SKILL.md › Confirm; select mandatory references for requested workflow similarly if the UI supports it. PROMPT P0-2 adjusted to read attached actual files. Verify complete actual reference reads. Repeat attachment/load in each NEW, not merely one startup. Label FILE_LOADED_WORKFLOW, never installed. If attachment ignored or reference missing stop operation. A Document Agent session is not permission to use document writer.
 
 ### P0-4 Interface probe
 New read-only session. PROMPT:
