@@ -1,11 +1,28 @@
 ---
 name: evidence-lens
-description: Share approved knowledge from confidential NAS documents without sharing originals. Describe recipients' business permissions in profiles, review exact passages per recipient, publish verified views, answer from active views and request missing information.
+description: Share approved knowledge from confidential NAS documents without sharing originals. Describe recipients' business permissions in profiles, review exact passages per recipient, publish verified views, answer from active views and request missing information. Use when an owner wants to share selected parts of confidential NAS documents with named team members, or when a team member asks about an approved view or requests missing information.
 ---
 
 # TrustSlice — Profile-Driven Knowledge Views
-Version 0.3.4 candidate. Owner decides; AI proposes; NAS ACLs enforce access. This Markdown workflow is not an enforcement engine.
+Version 0.3.5 candidate (0.3.4 workflow, aligned with the Uliya Skill Kit 0.8.0 section and result-handling contract; no workflow change). Owner decides; AI proposes; NAS ACLs enforce access. This Markdown workflow is not an enforcement engine.
 
+# Goal
+Let a NAS owner share only the approved parts of confidential documents with named team members. Each member receives a separate, verified view file in a folder that NAS permissions restrict to that member; members ask questions only against their own approved views and can request missing information, which the owner grants or declines.
+
+# Required input
+- One project, its owner and the member NAS accounts, with the administrator-configured source, private registry/staging, view, incoming, granted and decisions folders and tested permissions ([View registry](references/view-registry.md), [Setup and recovery](references/guided-setup-recovery.md)).
+- An approved profile per member, written in business language ([Profile contract](references/profile-contract.md)).
+- For BUILD: one selected source document in a supported format ([Source formats](references/source-formats.md)). For ASK: the member's question. For REQUEST: the stated need and purpose.
+- If an input is missing, ask only for that input; never guess paths, members or rules.
+
+# Generation-time capability evidence
+- `ug-filesystem` → `file-agent`
+- `ug-document` → `document-agent`
+- `ug-knowledge` → `knowledge-agent`
+
+This mapping only records the single delegation target of each CLI used by the workflows below; it does not direct the parent layer to call a CLI.
+
+# Orchestration
 ## Choose a workflow
 PROFILE: set up/revise rules. BUILD: share selected documents. ASK: answer an approved view. REQUEST: ask for missing knowledge. GRANT/DECLINE: owner decides. REFRESH/LIST/RETIRE: manage releases. Start a fresh session per distinct workflow; resume only from verified records. Speak the user's language. Use [UI conventions](references/ui-kit.md) for owner decisions; typed text is the fallback.
 
@@ -43,3 +60,16 @@ Private staging, complete raw comparison with approved text, negative/positive c
 
 ## REFRESH / LIST / RETIRE
 Read [Lifecycle](references/lifecycle.md) and owner operations. Check recorded source/profile hashes and versions, report only observed status. Owner restricts outdated records/files; no automatic revocation, rebuild or monitoring. See [Setup/recovery](references/guided-setup-recovery.md) on failure, [Validation](references/validation.md) and [NAS retest](references/round2-validation.md) for tests. Missing mandatory references block operation. No executable, external API, atomicity or inference-proof guarantee; uninstall leaves files.
+
+## Further references
+Read [Architecture contract](references/architecture-contract.md) before the first BUILD in a project, [User messages](references/user-messages.md) when wording owner or member messages, and [Worked example](references/worked-example.md) only for a generic illustration (it contains no test answers).
+
+# Completion and failure
+Handle every delegation state explicitly:
+- completed: verify the real business result (actual path, raw read-back, SHA-256) before any dependent step uses it; a completion receipt alone is not proof.
+- failed: stop the dependent steps, report the exact failing step and error, and do not retry blindly or switch to another route.
+- cancelled: stop; treat nothing from that step as done, and report what was and was not changed.
+- waiting_user: ask the user only for the missing input; do not fill it in yourself.
+- waiting_approval: show the exact content, target and action first; the operator inspects the pending arguments and chooses Allow once only when they match; otherwise Decline.
+- Partial completion: report completed and incomplete parts separately; never present a partial release as published.
+- No results: when a lookup, list or search returns no results, report that truthfully and stop; do not broaden the scope or substitute similar data.
