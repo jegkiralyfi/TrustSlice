@@ -245,3 +245,12 @@ For each member a fresh authorization; trace inspected before Allow once:
 ## Session status at 11:10 CET
 - Done and verified: P0 install (per account), P2 accounts/ACL (ts_site), P3 profiles/index, P4 BUILD review + PR-06, release, ASK pos/neg, footer v2, REQUEST, GRANT ONCE, granted ASK.
 - Open: ts_finance ASK/ACL, demo recording (~2:30), final ZIP/e-mail (deadline 16 Dec 23:45 PT). NAS window ends 14 Dec 04:00 CET.
+
+## Deviations and items not run (audit 2026-12-13 12:05, prompted by external review)
+Recorded so that nothing is claimed that was not done.
+- **Private publication receipts: NOT_RUN.** `view-registry.md` requires a private receipt per published view (view_id, edition, member, purpose, profile id/version/hash, source path/hash, block/rule IDs, approval reference, staged/destination paths and hashes, gateway results, canary/positive counts, ACL evidence, status, validity, current record). Only the native copy receipts (DONE, final_path) and hash read-backs in this record exist; no receipt file was written to `TS_PRIVATE_CONFIG/registry`.
+- **Re-hash of source and profiles immediately before each copy: DEVIATION.** Source and the three profiles were verified in the BUILD preflight/review (08:13–08:33); the six view copies ran 08:40–09:05 and the Site edition-2 and grant copies later, each preceded only by the staged-file hash. No change to source or profiles occurred in between (same hashes at the later GRANT reviews), but the runbook's "before EACH COPY re-hash source AND scoped profiles" was not followed literally.
+- **Full-text comparison of approved output:** done offline by the operator when generating the canonical files from the literal source blocks and confirmed by byte-level SHA-256 on the NAS; no character-by-character on-NAS read-back comparison was shown to the owner.
+- **Grant CURRENT fields:** the grant record added `grant_type: GRANT_ONCE` and `request_id: REQ-SITE-001` to the `lifecycle.md` example fields. They are additional, not aliases of required fields; the example list is not stated to be closed. Minor deviation.
+- **Separate owner decision notice in `decisions/`: NOT_RUN** for REQ-SITE-001 (grant) and REQ-QUAL-001 (refusal); request cards remain PENDING.
+- **Universal Search / Knowledge Base isolation (P2-4), wrong-hash and expired-CURRENT negative controls, REFRESH, profile revision, prompt-injection regression: NOT_RUN** in Round 3 (deprioritised; see FUTURE_STEPS.md).
