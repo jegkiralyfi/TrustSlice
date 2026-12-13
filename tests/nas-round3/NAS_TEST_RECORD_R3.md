@@ -190,3 +190,22 @@ For each member a fresh authorization; trace inspected before Allow once:
 - Save prompt → native approval dialog "Save file: …/REQ-SITE-001.txt" with Decline / Allow once. GATE: argv `ug-knowledge save-text -- --content "<exact line>" --path /volume1/TS_REQUESTS/ts_site/incoming/REQ-SITE-001.txt` → content identical, own incoming → **Allow once**.
 - Read-back: native SHA-256 `d5dafc52…1591a28e9c` = expected 159-byte line. **Native requester save PASS.**
 - Finding: **single-line payloads survive `save-text` intact**; only multi-line payloads lost their line breaks. A practical workaround for future steps: one-line records (fields separated by " | ").
+
+## Site view edition 2 — profile-derived "requestable" footer (owner idea)
+
+### 09:37 — Rationale
+- After A03 the owner observed that the member's view gives no hint that further knowledge can be requested, so the assistant neither offers REQUEST nor knows what is out of scope, and may guess. Proposal: list, per member, the kinds of knowledge that can be requested and those not available to the role. To avoid revealing what a specific document contains, the list is derived from the member's PROFILE (identical in every view of that member), not from the document.
+- Site footer (owner-approved, appended after the approved block):
+  ```
+  ---
+  REQUESTABLE (may or may not exist in a given document): supplier identity and commercial delivery references; inspection and quality records.
+  NOT AVAILABLE FOR YOUR ROLE: prices, payments, invoices, guarantees, penalties, legal claims, personal data of colleagues, other projects.
+  To ask for requestable information, use evidence-lens-ug REQUEST.
+  ```
+- `pyramid-site-08-v2.txt` 723 B `10d4a884…37a33`; `CURRENT.txt` edition 2 352 B `a4d4c1d4…047ff4d`.
+
+### 09:42–10:00 — Release of edition 2
+- Owner created `TS_PRIVATE_CONFIG/staging/site/v2/` and uploaded both files (OWNER_ASSISTED). Native SHA-256 of staged files = expected.
+- Admin (Files UI) moved the edition-1 files `TS_VIEW_SITE/CURRENT.txt` and `pyramid-site-08-v1.txt` to the Recycle Bin (delete dialog offers "Do not move to Recycle Bin and delete permanently" — left unchecked).
+- Two gated native copies: argv `cpmv -- --src …/staging/site/v2/<file> --dst /volume1/TS_VIEW_SITE --type copy --action-type 0` → Allow once (target names did not exist, so no overwrite was possible). Note: this time the model passed `--action-type 0` instead of `--overwrite false`; the meaning of `action-type` is undocumented in the trace — recorded.
+- Receipts DONE; read-back SHA-256 of both destination files = expected. Site edition 2 **PUBLISHED_VERIFIED**.
