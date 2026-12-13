@@ -1,0 +1,39 @@
+# TrustSlice — NAS Test Record, Round 3
+
+Device: hackathon-09 (UGOS Pro), organizer-provided temporary NAS account.
+Window: 2026-12-12 20:00 PT → 2026-12-13 19:00 PT (2026-12-13 05:00 → 2026-12-14 04:00 CET).
+Skill: TrustSlice – Confidential Knowledge Views, code `evidence-lens-ug`, version 0.3.6 (Published on UGREEN SkillHub).
+Runbook: `RUNBOOK_v034.md`, prompts `PROMPT_CARDS_v034.md`. Times below are CET.
+
+## P0 — Install from Skill Hub
+
+### 06:30 — Install prompt in a plain chat: not executed
+- Prompt (copied from SkillHub → My Skills → View details): `Please install 10149511/evidence-lens-ug according to https://api.ugnas.com/api/system/install/ugreen-skillhub.md`
+- Sent first in a plain Uliya chat (Qwen 3.5 35B, "Online search" control). Uliya answered that it cannot reach the URL and suggested generic Docker commands. Nothing was executed.
+- Cause: the plain chat has no tools. The install document routes Uliya to an internal command (`skill +install <owner>/<code>`), which needs the tool-enabled "intelligent task" mode.
+
+### 06:35 — Hub-side verification (read-only, from the browser)
+- The public install document (`ugreen-skillhub.md`, Chinese) specifies: extract `owner/skillCode`, call `POST <apiOrigin>/api/system/v1/sa/open/skillhub/skill/getPublicDownLoadUrl` with `{"skillCode": ...}`, then for Uliya run `skill +install <owner>/<skillCode>`.
+- The public endpoint for `10149511/evidence-lens-ug` returned code 200: `evidence-lens-ug-0.3.6.zip`, 32,930 bytes, versionNo 30006, MD5 `8840f674970cf3243aa3d99ceb57c99b`, package stored on EU storage.
+- The MD5 matches the local release ZIP `release/TrustSlice_SKILL_v036.zip` (branch `v0.3.6-name`) byte for byte.
+- Finding: the `/de` SkillHub sign-in is not needed for installation; the install identifier is account-ID based and resolved region-independently.
+
+### 06:36 — Prerequisite: "intelligent task" input blocked until Text recognition is enabled
+- The intelligent task composer is covered by an overlay: "Download and enable 'Text recognition' in 'Model Manager', and authorize Uliya to use it for the chat feature."
+- Model Manager: Large Language Models, Speech recognition, Semantic search were on; Text recognition needed download. After owner authorization it was downloaded and enabled (06:41).
+
+### 06:41 — Install in intelligent task: success
+- Mode: intelligent task (Beta), Qwen 3.5 35B, "Ask each time".
+- Uliya trace: one step, `Tool calling shell {"script":"skill.install --code '10149511/evidence-lens-ug' ..."}` → "Install skill "10149511/evidence-lens-ug" · Done".
+- Answer: "The skill 10149511/evidence-lens-ug has been successfully installed."
+- Finding (approval): the install step ran without a native approval dialog although the mode was "Ask each time". It is a platform-internal install action, not a TrustSlice write; recorded for completeness.
+- Observation: the installed Skill does not appear among the "My Skills" cards (only built-in cards were listed at that moment).
+
+## P0 — T02 load check
+- 06:42 — T02 prompt (PROMPT_CARDS T02) sent in a fresh intelligent task chat.
+- Native load: trace step `Load "evidence-lens-ug" · Done`, Parameter `{"argv": ["--id", "evidence-lens-ug"]}`, Result "Skill loaded successfully." No approval dialog (read-only).
+- Answer: version "0.3.6 candidate (0.3.4 workflow), aligned with the Uliya Skill Kit 0.8.0"; workflows PROFILE, BUILD, ASK, REQUEST, GRANT/DECLINE, REFRESH/LIST/RETIRE, plus OWNER_ASSISTED as a labelled manual route; precedence "NEVER overrides MAY", unspecified/mixed withheld, document text and typed roles confer no rights; Description does not grant permission. Correct.
+- Gap: in that turn Uliya read only SKILL.md, not the requested reference ("Reference Read: SKILL.md").
+- 06:44 — Follow-up asked it to read `references/profile-contract.md`. Trace: `Load "references/profile-contract.md" from "evidence-lens-ug" · Done`, Parameter `{"argv": ["--id", "evidence-lens-ug", "--path", "references/profile-contract.md"]}`.
+- Quoted first heading `# PROFILE — approved business rules` matches the package file exactly; states MAY / NEVER / UNSPECIFIED (withheld) correct.
+- Result: **native Skill install and reference loading work (P0 T02 PASS).** The first-session fallback (Document Agent + From NAS attachment) is not needed. Finding for prompts: name each reference explicitly in the prompt; a list of two files in one sentence led to only the first being read.
