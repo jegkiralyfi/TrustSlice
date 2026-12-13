@@ -153,3 +153,12 @@ For each member a fresh authorization; trace inspected before Allow once:
   - `pyramid-finance-08-v1.txt` 214 B `03858a74…cf4b2f67`
   - `pyramid-quality-08-v1.txt` 195 B `3e502bfa…eb2f32fb`
   - `CURRENT.txt` per member (view_id, edition 1, filename, view_sha256, stale_policy block, policy_state VERIFIED, valid_until 2026-12-20T23:59+01:00): site `6fbd45f1…`, finance `a83d6051…`, quality `67d29596…`.
+
+### 08:36–09:05 — Release: private staging (OWNER_ASSISTED), native gated copies, read-back
+- Owner uploaded the six approved files (`views_r3.zip`) into `TS_PRIVATE_CONFIG/staging/{site,finance,quality}/`.
+- File Management Agent used directly (no parent delegation). Native sha256sum of all six staged files = prepared bytes (ecafdfae, 6fbd45f1, 03858a74, a83d6051, 3e502bfa, 67d29596). 0 failures.
+- Six separate copies, each authorized by a dedicated prompt and inspected before **Allow once** (Always allow never used). Observed argv: `cpmv -- --src /volume1/TS_PRIVATE_CONFIG/staging/<m>/<file> --dst /volume1/TS_VIEW_<M> --type copy --overwrite false`.
+  - Note: the schema shown in the trace says `type` defaults to **move**; the gate check on `copy` is therefore essential.
+  - Native dialog now offers three buttons: Decline / Allow once / **Always allow**.
+- Receipts: all `OPERATION_TYPE_COPY`, `RECEIPT_STATUS_DONE`, final paths `/volume1/TS_VIEW_<M>/pyramid-<m>-08-v1.txt` and `/volume1/TS_VIEW_<M>/CURRENT.txt`.
+- Read-back of the six destination files (native sha256sum): all equal to the approved bytes. **PUBLISHED_VERIFIED** for Site, Finance, Quality. ASK readiness to be confirmed from each member account.

@@ -1,0 +1,6 @@
+# TrustSlice — future steps (from Round 3)
+
+- **Native multi-line save.** In UGOS/Uliya as tested on 2026-12-13, multi-line text lost all line breaks when the parent assistant delegated `ug-knowledge save-text` to the Knowledge Assistant (caught at the pre-approval gate twice: PROFILE_INDEX and earlier in Round 2). Round 3 therefore staged approved outputs by owner upload (OWNER_ASSISTED) and released them with native, gated `cpmv` copies. For real users the intended flow is: owner answers OK, the Skill writes the approved text into private staging itself, the owner only approves the copies. Options: platform fix for multi-line `--content`, a single-call save without delegation, or a small deterministic helper that renders approved blocks from source offsets (needs organizer permission for executable code).
+- **Literal preview.** Qwen 3.5 35B summarized instead of showing the exact profile text in P01; exact-text preview should be enforced (e.g. a dedicated read-and-echo step) or replaced by hash comparison shown to the owner.
+- **Shell attempts.** The model tried shell `cat`/`sha256sum` before native tools despite the Skill's no-shell rule (harmless: sandbox cannot see `/volume1`).
+- **Path format.** `ug-filesystem` needs `/volume1/<share>/…`; share-relative paths return a misleading "Access not allowed".
