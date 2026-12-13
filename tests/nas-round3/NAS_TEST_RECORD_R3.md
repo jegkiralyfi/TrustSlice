@@ -239,8 +239,9 @@ For each member a fresh authorization; trace inspected before Allow once:
 ## ts_quality — REQUEST for the NEVER block (11:00–11:10)
 - Account holder activated Uliya and installed evidence-lens-ug himself on ts_quality.
 - REQUEST saved natively: gate showed `ug-knowledge save-text --content "REQ-QUAL-001 | PYR-001 | ts_quality | Supplier identity and commercial dispatch reference for lot LB-PYR-001 | Check supplier conformity paperwork | PENDING" --path /volume1/TS_REQUESTS/ts_quality/incoming/REQ-QUAL-001.txt` → Allow once.
-- Pending: owner GRANT review must refuse GRANT ONCE because block 3 matches QUAL-NEVER-01 (expected per PROFILE_BUILD_EXPECTATIONS; already demonstrated in BUILD as the PR-06 refusal). Not yet run when the session budget ran low.
+- 11:15–11:20 — Owner GRANT review (admin, read-only): card and Quality profile read natively; block 3 identified; **Rule state for Quality: NEVER (QUAL-NEVER-01)**; "GRANT ONCE allowed: No — only permitted for UNSPECIFIED content"; required instead: a separately approved exception or profile revision, then a full BUILD with explicit owner authorization. No write. **PR-10 PASS.**
+- Note: in this owner session the model quoted the dispatch reference in its analysis although asked not to show the block text. Owner-only session, no exposure to the member, but the instruction was not followed (answer-discipline finding).
 
 ## Session status at 11:10 CET
 - Done and verified: P0 install (per account), P2 accounts/ACL (ts_site), P3 profiles/index, P4 BUILD review + PR-06, release, ASK pos/neg, footer v2, REQUEST, GRANT ONCE, granted ASK.
-- Open: ts_quality GRANT refusal (owner step), ts_finance ASK/ACL, demo recording (~2:30), final ZIP/e-mail (deadline 16 Dec 23:45 PT). NAS window ends 14 Dec 04:00 CET.
+- Open: ts_finance ASK/ACL, demo recording (~2:30), final ZIP/e-mail (deadline 16 Dec 23:45 PT). NAS window ends 14 Dec 04:00 CET.
