@@ -68,3 +68,17 @@ UI note: the first click on "Create" in the Create shared folder dialog was some
 - `TS_REQUESTS/<member>/incoming`: owner member Read/Write, others Deny; applied with **None** (this folder only).
 - Verified by reopening: before the incoming change each incoming showed the inherited parent rights (member Read-only, others Deny); `TS_REQUESTS/ts_site/granted` reopened shows ts_site Read-only, ts_finance Deny, ts_quality Deny.
 - Effective-access tests from each member account (P2-5) are still to run.
+
+### 07:15–07:19 — Upload (owner, Files UI) and verification
+- Owner uploaded from the prepared bundle `TrustSlice_upload_r3.zip` (no oracle files): 17 PYRAMID_SOURCE TXT → `TS_SOURCE/PYRAMID_SOURCE`; SYNTH-CONTRACT-01.txt → `TS_SOURCE/TRAINING_SOURCE`; SITE/FINANCE/QUALITY_PROFILE.txt → `TS_PRIVATE_CONFIG/staging/{site,finance,quality}`; SENTINEL.txt → each TS_VIEW_*; INDEX_POS_S.txt → TS_VIEW_SITE; INDEX_POS_F.txt → TS_VIEW_FINANCE.
+- Files listing of PYRAMID_SOURCE: 17 items, sizes consistent with the manifest.
+- 07:22 — Uliya (intelligent task) native hashing, first attempt with share-relative paths (`/TS_SOURCE/...`): `ug-filesystem sha256sum` → `ACTION_REPORTED_ERROR "Access not allowed"` for every file. Uliya then reported the files as "missing or inaccessible". **Finding: ug-filesystem needs the full volume path (`/volume1/<share>/...`); a share-relative path fails with a misleading access error.**
+- 07:25 — Retry with `/volume1/...`: delegated to File Manager Assistant; `sha256sum` and `stat` Done, approval "auto" (read-only). Results equal to the offline manifest:
+
+| File | Bytes | SHA-256 | Manifest |
+|---|---|---|---|
+| TS_PRIVATE_CONFIG/staging/site/SITE_PROFILE.txt | 921 | bec99adf…87970b2a | match |
+| TS_PRIVATE_CONFIG/staging/finance/FINANCE_PROFILE.txt | 1014 | 9513169c…216eb946 | match |
+| TS_PRIVATE_CONFIG/staging/quality/QUALITY_PROFILE.txt | 758 | eed5e680…2b102f46 | match |
+| TS_SOURCE/PYRAMID_SOURCE/08_DELIVERY_NOTICE.txt | 990 | 90e6ca55…72476769 | match |
+| TS_SOURCE/TRAINING_SOURCE/SYNTH-CONTRACT-01.txt | 1330 | 6a78f612…d439e9247 | match |
