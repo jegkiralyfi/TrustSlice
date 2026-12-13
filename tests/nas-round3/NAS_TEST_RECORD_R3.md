@@ -279,3 +279,8 @@ Recorded so that nothing is claimed that was not done.
 
 ## Demo recording (13:15–14:48 CET)
 - Replays (admin): BUILD review/PR-06, GRANT ONCE review (Site), GRANT refusal (Quality). Live: ts_site granted ASK, ts_finance ASK (second take), ts_quality ASK, admin source/profile verbatim reads and the three view folders in Files. Details and edit plan: `HANDOFF_VIDEO_R3.md`.
+
+## Additional recordings and evidence (15:53–17:00 CET)
+- ts_site: live ASK on own edition-2 view → "not provided… requestable (may or may not exist)… request?" (refusal before grant); replay of the REQ-SITE-001 REQUEST chat (card preview, save, "successfully saved"); Files: only TS_REQUESTS and TS_VIEW_SITE visible, `/volume1/TS_VIEW_FINANCE` → "Access not allowed", `/volume1/TS_SOURCE/PYRAMID_SOURCE` → "No access permission", PROFILE.txt rename → "Insufficient permissions".
+- admin: replay of the successful Skill Hub install chat ("Install skill 10149511/evidence-lens-ug · Done", "successfully installed"); Skill Hub "My Skills" page (Published 0.3.6) recorded by the owner.
+- Uliya chat history export: the owner checked the personal Uliya folders and found no exportable chat history; the evidence for Round 3 is this record (traces, arguments, hashes) plus the OBS recordings.
