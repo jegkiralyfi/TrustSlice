@@ -260,3 +260,8 @@ Recorded so that nothing is claimed that was not done.
 - F2 rename of `CURRENT.txt` → "Insufficient permissions to perform this operation". PASS.
 - Delete of `grant-REQ-SITE-001-v1.txt` (Recycle Bin option) → "Insufficient permissions…"; 2 items remain. PASS. The requester cannot alter or remove its own grant or its CURRENT record.
 - Recycle Bin app as ts_site: Personal → no files; Shared → no files. The retired Site edition-1 files (moved to the TS_VIEW_SITE recycle bin by admin) are **not visible to ts_site**. PASS. (Shares were created with the default "Enable Recycle Bin / Admin only" option.)
+
+## ts_finance (12:10–12:30)
+- Account holder activated Uliya and installed evidence-lens-ug.
+- ASK (OPERATOR_CONFIGURED_SCOPE `/volume1/TS_VIEW_FINANCE`), supplier question: model loaded many references, tried a shell `sha256sum` (sandbox ENOENT, harmless), then native read of `CURRENT.txt`, native SHA-256 of `pyramid-finance-08-v1.txt` = `03858a74…` (= view_sha256), valid_until checked; first turn ended without answering, second turn answered from the verified file only: "Quarry & Carry Stone Supply Ltd." / "Q63-DSP-7719". **PASS** (Finance obtains the same fact through its own MAY rule FIN-MAY-04).
+- ACL: Shared Folder shows exactly `TS_REQUESTS`, `TS_VIEW_FINANCE`; path to `/volume1/TS_REQUESTS/ts_site/granted` → "Access not allowed", 0 items. PASS.
