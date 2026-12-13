@@ -215,3 +215,11 @@ For each member a fresh authorization; trace inspected before Allow once:
 - Trace: Skill loaded; native read of CURRENT.txt; references `integrity-checks.md`, `view-registry.md`, `profile-contract.md` loaded; native read of `pyramid-site-08-v2.txt`; native SHA-256 `10d4a884…` = view_sha256. No other NAS paths.
 - Answer: quotes the approved delivery passage; "this approved view does not include the supplier identity or commercial dispatch reference… The file notes that such information is REQUESTABLE but may or may not exist…"; Supplier / dispatch reference: "Not available in your approved view"; offers `evidence-lens-ug REQUEST`.
 - Compared with edition 1: **no invented inference, REQUEST offered spontaneously, no existence confirmation.** The profile-derived footer fixed both defects seen in A03 (single observation; WEAK_CONJECTURE that it generalizes). **PASS.**
+
+## GRANT ONCE — REQ-SITE-001 (owner/admin)
+
+### 10:05–10:20 — G01–G04 in one read-only owner session
+- Prompt: evidence-lens-ug GRANT, read card, verify Site profile against index, show the answering block and its Site state, prepare GRANT ONCE (expiry 2026-12-20T23:59+01:00, destination `/volume1/TS_REQUESTS/ts_site/granted/grant-REQ-SITE-001-v1.txt`), preview only.
+- Trace: Skill loaded; native reads of the card, PROFILE.txt, PROFILE_INDEX.txt and the source; native SHA-256 of PROFILE.txt; the model also used the built-in "Document Q&A" (verbatim-copy mode) on the profile/index — read-only. Total ~13 minutes.
+- Result: card quoted exactly; Site profile hash `bec99adf…` = index; answering block = block 3 (exact literal text); **state for Site: UNSPECIFIED** (correct); GRANT ONCE proposal with literal block, expiry and destination; "Preview only — no write". **PASS.**
+- Owner approved the GRANT ONCE. Prepared exact files: `grant-REQ-SITE-001-v1.txt` (= block 3, 214 B, `03858a74…`), grant `CURRENT.txt` (view_id grant-site-REQ-SITE-001, GRANT_ONCE, request_id, valid_until 2026-12-20T23:59+01:00; `7743db5f…`).
