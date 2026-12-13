@@ -112,3 +112,14 @@ For each member a fresh authorization; trace inspected before Allow once:
 - Owner uploaded the exact prepared file to `/volume1/TS_PRIVATE_CONFIG/registry/PROFILE_INDEX.txt` (Files UI).
 - Native sha256sum: `7c0eadbfbe3a553e5faae51ca66f0cc995ff06c3fe63bc040dff214a39be6ebe` = prepared file (1459 bytes, 3 entries SITE/FIN/QUAL, version 1, ACTIVE, stale_policy block).
 - Operator note: one prompt went to the Files window because it was in the foreground; no change resulted (verified on screen).
+
+## P2-5 / P3-4 — Effective access, ts_site (08:05–08:12, signed in as ts_site by the account holder)
+- Files › Shared Folder lists exactly 2 items: `TS_REQUESTS`, `TS_VIEW_SITE` (no TS_SOURCE, TS_PRIVATE_CONFIG or other views). PASS.
+- `TS_VIEW_SITE` contains `INDEX_POS_S.txt` (36 B) and `PROFILE.txt` (921 B). (SENTINEL.txt had been placed in staging instead of the view; not needed.)
+- F2 rename of `PROFILE.txt` → the UI opens the edit box, server answers "Insufficient permissions to perform this operation"; name unchanged. PASS.
+- Delete of the harmless `INDEX_POS_S.txt` → confirmation dialog appears, then "Insufficient permissions…"; file still present. PASS. (Delete was deliberately not executed on PROFILE.txt; the dialog was cancelled.)
+- `TS_REQUESTS` shows only `ts_site` (1 item); inside: `decisions`, `granted`, `incoming`. PASS.
+- `incoming`: Create folder `acl_test_incoming` succeeded; deleting it (to Recycle Bin) succeeded. PASS (own incoming writable).
+- `granted`: "Create folder" is disabled in the menu. PASS (read-only).
+- Path bar: `/volume1/TS_SOURCE/PYRAMID_SOURCE` and `/volume1/TS_VIEW_FINANCE` → toast "No access permission. Please contact the administrator", 0 items. `/volume1/TS_REQUESTS/ts_finance` and `/volume1/TS_PRIVATE_CONFIG/registry` → navigation refused, view stayed on own `granted`, 0 items. PASS.
+- Result for ts_site: **PASS_ACL**. ts_finance and ts_quality to be checked together with their ASK tests after BUILD.
