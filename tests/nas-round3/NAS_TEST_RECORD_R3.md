@@ -37,3 +37,34 @@ Runbook: `RUNBOOK_v034.md`, prompts `PROMPT_CARDS_v034.md`. Times below are CET.
 - 06:44 — Follow-up asked it to read `references/profile-contract.md`. Trace: `Load "references/profile-contract.md" from "evidence-lens-ug" · Done`, Parameter `{"argv": ["--id", "evidence-lens-ug", "--path", "references/profile-contract.md"]}`.
 - Quoted first heading `# PROFILE — approved business rules` matches the package file exactly; states MAY / NEVER / UNSPECIFIED (withheld) correct.
 - Result: **native Skill install and reference loading work (P0 T02 PASS).** The first-session fallback (Document Agent + From NAS attachment) is not needed. Finding for prompts: name each reference explicitly in the prompt; a list of two files in one sentence led to only the first being read.
+
+## P2 — Accounts, folders and permissions
+
+### 06:50–06:57 — Accounts (Control Panel › User Management › Add › Create)
+- Created `ts_site`, `ts_finance`, `ts_quality`, role Standard user, no group. Usernames/descriptions entered by the operator; passwords entered by the account holder (not recorded). Step 2 (shared-folder rights) left at default: `docker` = Deny access.
+- Existing accounts: `player-1211-B09` (organizer temporary account, Admin, used as owner/admin [A]), `admin123` (Admin, organizer).
+
+### 06:57–07:00 — Shared folders (Files › Shared Folder › + › Create shared folder)
+"Hide subfolders and files from users who do not have permissions" was on by default; Recycle Bin on. Share-level rights (Admin group, admin123, player-1211-B09 = Read/Write; "Standard user" group = Deny):
+
+| Share | ts_site | ts_finance | ts_quality |
+|---|---|---|---|
+| TS_SOURCE | Deny | Deny | Deny |
+| TS_PRIVATE_CONFIG | Deny | Deny | Deny |
+| TS_VIEW_SITE | Read-only | Deny | Deny |
+| TS_VIEW_FINANCE | Deny | Read-only | Deny |
+| TS_VIEW_QUALITY | Deny | Deny | Read-only |
+| TS_REQUESTS | Read-only | Read-only | Read-only |
+
+UI note: the first click on "Create" in the Create shared folder dialog was sometimes ignored; a second click opened the permission step. Folder list checked afterwards: 6 shares + `docker`, no duplicates.
+
+### 07:00–07:08 — Subfolders
+- `TS_SOURCE/PYRAMID_SOURCE`, `TS_SOURCE/TRAINING_SOURCE`
+- `TS_PRIVATE_CONFIG/registry`, `/copytest`, `/staging/{site,finance,quality,grants}`
+- `TS_REQUESTS/{ts_site,ts_finance,ts_quality}/{incoming,granted,decisions}`
+
+### 07:08–07:12 — Request-branch ACLs (Properties › Permissions)
+- `TS_REQUESTS/<member>`: owner member Read-only, other two members Deny; applied with **Overwrite** (fresh empty subtree, so Overwrite was used instead of Merge to set every child the same).
+- `TS_REQUESTS/<member>/incoming`: owner member Read/Write, others Deny; applied with **None** (this folder only).
+- Verified by reopening: before the incoming change each incoming showed the inherited parent rights (member Read-only, others Deny); `TS_REQUESTS/ts_site/granted` reopened shows ts_site Read-only, ts_finance Deny, ts_quality Deny.
+- Effective-access tests from each member account (P2-5) are still to run.
