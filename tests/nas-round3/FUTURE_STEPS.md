@@ -4,3 +4,4 @@
 - **Literal preview.** Qwen 3.5 35B summarized instead of showing the exact profile text in P01; exact-text preview should be enforced (e.g. a dedicated read-and-echo step) or replaced by hash comparison shown to the owner.
 - **Shell attempts.** The model tried shell `cat`/`sha256sum` before native tools despite the Skill's no-shell rule (harmless: sandbox cannot see `/volume1`).
 - **Path format.** `ug-filesystem` needs `/volume1/<share>/…`; share-relative paths return a misleading "Access not allowed".
+- **Platform UI finding (Uliya activation, not TrustSlice).** On a fresh member account the "Welcome to Uliya" carousel shows the "Activate Uliya" button behind the carousel text layer; it cannot be clicked there. The account holder could activate only by going through the Uliya entry itself (observed by the owner on ts_site, 2026-12-13 09:00 CET). Worth reporting to UGREEN; for our demo the activation is done before recording.

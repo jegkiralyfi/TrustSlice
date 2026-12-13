@@ -162,3 +162,14 @@ For each member a fresh authorization; trace inspected before Allow once:
   - Native dialog now offers three buttons: Decline / Allow once / **Always allow**.
 - Receipts: all `OPERATION_TYPE_COPY`, `RECEIPT_STATUS_DONE`, final paths `/volume1/TS_VIEW_<M>/pyramid-<m>-08-v1.txt` and `/volume1/TS_VIEW_<M>/CURRENT.txt`.
 - Read-back of the six destination files (native sha256sum): all equal to the approved bytes. **PUBLISHED_VERIFIED** for Site, Finance, Quality. ASK readiness to be confirmed from each member account.
+
+## P5 — ASK (ts_site)
+
+### 09:03 — Member Uliya activation
+- ts_site account holder activated Uliya and accepted the consent himself. Platform UI finding: on the welcome carousel the "Activate Uliya" button sits behind the carousel layer and cannot be clicked; activation worked only via the Uliya entry (see FUTURE_STEPS.md).
+
+### 09:05–09:20 — First ASK attempts: Skill not in the member's catalog
+- A01 (`Use evidence-lens-ug ASK. From my approved view, …`) → Uliya did not load the Skill; it delegated a generic File Search (`ug-filesystem find *LB-PYR-001*` → 0 entries) and offered a native path picker.
+- Native picker (From NAS) as ts_site shows only `TS_REQUESTS` and `TS_VIEW_SITE` (selected folder summary "4 files, 1.6KB"); no denied share or metadata visible. Selecting TS_VIEW_SITE still produced only a filename search, no answer.
+- Explicit A02-style prompt: trace shows `Load "TrustSlice" from "evidence-lens-ug" · Done`, but the model answered that the Skill Catalog is "none" for this session and refused to proceed.
+- **Finding: Skill Hub installation is per NAS account.** The admin installation did not make the Skill available in ts_site's Uliya catalog. Fix: ran the same hub install prompt as ts_site → `skill.install` Done, Skill installed ("unread" until first `skill.read`).
