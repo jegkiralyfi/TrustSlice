@@ -276,3 +276,6 @@ Recorded so that nothing is claimed that was not done.
 | Finance | own view, FIN-MAY-04 | answer: Quarry & Carry Stone Supply Ltd., Q63-DSP-7719 |
 | Site | GRANT ONCE (block 3 UNSPECIFIED) in `granted` | same answer, from granted scope only |
 | Quality | QUAL-NEVER-01; GRANT refused | no disclosure; REQUEST offered |
+
+## Demo recording (13:15–14:48 CET)
+- Replays (admin): BUILD review/PR-06, GRANT ONCE review (Site), GRANT refusal (Quality). Live: ts_site granted ASK, ts_finance ASK (second take), ts_quality ASK, admin source/profile verbatim reads and the three view folders in Files. Details and edit plan: `HANDOFF_VIDEO_R3.md`.
