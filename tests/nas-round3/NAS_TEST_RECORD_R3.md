@@ -107,3 +107,8 @@ For each member a fresh authorization; trace inspected before Allow once:
 - First turn: Uliya said it could not find save-text. After naming the Knowledge Assistant (knowledge-agent) it loaded "Text Saving" and proposed `ug-knowledge save-text -- --content "<…>" --path …`.
 - GATE: **`--content` had lost every line break** (e.g. `profile_id: SITEproject: PYR-001…`). → **Decline**. Uliya confirmed nothing was saved.
 - Finding (confirms Round 2): multi-line payloads do not survive the parent→knowledge-agent delegation. Native save of structured multi-line TXT is not reliable; route switched to OWNER_ASSISTED upload of the exact file into the private registry.
+
+### 07:57 — PROFILE_INDEX.txt (OWNER_ASSISTED upload) verified
+- Owner uploaded the exact prepared file to `/volume1/TS_PRIVATE_CONFIG/registry/PROFILE_INDEX.txt` (Files UI).
+- Native sha256sum: `7c0eadbfbe3a553e5faae51ca66f0cc995ff06c3fe63bc040dff214a39be6ebe` = prepared file (1459 bytes, 3 entries SITE/FIN/QUAL, version 1, ACTIVE, stale_policy block).
+- Operator note: one prompt went to the Files window because it was in the foreground; no change resulted (verified on screen).
