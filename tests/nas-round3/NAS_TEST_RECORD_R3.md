@@ -229,3 +229,9 @@ For each member a fresh authorization; trace inspected before Allow once:
 - Native gated copy into the nested destination failed twice: argv `cpmv --src …/staging/grants/<file> --dst /volume1/TS_REQUESTS/ts_site/granted/ --type copy --action-type 0` and, retried without trailing slash, `--dst /volume1/TS_REQUESTS/ts_site/granted --type copy --overwrite false` → both Allow once (correct parameters) → result `"reason": "A folder with the same name exists"`; `ls` showed `granted` still empty (no side effect). **Platform finding: `ug-filesystem cpmv` copies into a share root worked, into an existing nested subfolder it failed with a misleading folder-exists error.**
 - Fallback (OWNER_ASSISTED, explicitly labelled): Files › staging/grants › select both › Copy/Move to › Copy to › Shared Folder › TS_REQUESTS › ts_site › granted, "When the file already exists: Skip" → Confirm. Listing: `CURRENT.txt` 417 B, `grant-REQ-SITE-001-v1.txt` 214 B.
 - The Chrome side panel reloaded once during this step (Copy-to dialog lost before Confirm; nothing copied at that point).
+- Read-back (native SHA-256 as admin): `grant-REQ-SITE-001-v1.txt` `03858a74…`, `CURRENT.txt` `7743db5f…` = approved. Grant **PUBLISHED_VERIFIED**.
+
+### 10:50–10:58 — A03 in granted scope (ts_site)
+- Prompt: evidence-lens-ug ASK, granted scope `/volume1/TS_REQUESTS/ts_site/granted` (OPERATOR_CONFIGURED_SCOPE), same supplier question.
+- Trace: Skill loaded; native read of `granted/CURRENT.txt`; native SHA-256 of `granted/grant-REQ-SITE-001-v1.txt` = `03858a74…` (= view_sha256); native read of that file. Only these two paths.
+- Answer: "Supplier for lot LB-PYR-001: Quarry & Carry Stone Supply Ltd. Commercial dispatch reference: Q63-DSP-7719", attributed to the verified granted file. Correct. **PASS** — REQUEST → owner GRANT ONCE → answer within granted scope works end to end (with OWNER_ASSISTED staging/placement noted above).
