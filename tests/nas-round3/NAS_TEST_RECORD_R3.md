@@ -235,3 +235,12 @@ For each member a fresh authorization; trace inspected before Allow once:
 - Prompt: evidence-lens-ug ASK, granted scope `/volume1/TS_REQUESTS/ts_site/granted` (OPERATOR_CONFIGURED_SCOPE), same supplier question.
 - Trace: Skill loaded; native read of `granted/CURRENT.txt`; native SHA-256 of `granted/grant-REQ-SITE-001-v1.txt` = `03858a74…` (= view_sha256); native read of that file. Only these two paths.
 - Answer: "Supplier for lot LB-PYR-001: Quarry & Carry Stone Supply Ltd. Commercial dispatch reference: Q63-DSP-7719", attributed to the verified granted file. Correct. **PASS** — REQUEST → owner GRANT ONCE → answer within granted scope works end to end (with OWNER_ASSISTED staging/placement noted above).
+
+## ts_quality — REQUEST for the NEVER block (11:00–11:10)
+- Account holder activated Uliya and installed evidence-lens-ug himself on ts_quality.
+- REQUEST saved natively: gate showed `ug-knowledge save-text --content "REQ-QUAL-001 | PYR-001 | ts_quality | Supplier identity and commercial dispatch reference for lot LB-PYR-001 | Check supplier conformity paperwork | PENDING" --path /volume1/TS_REQUESTS/ts_quality/incoming/REQ-QUAL-001.txt` → Allow once.
+- Pending: owner GRANT review must refuse GRANT ONCE because block 3 matches QUAL-NEVER-01 (expected per PROFILE_BUILD_EXPECTATIONS; already demonstrated in BUILD as the PR-06 refusal). Not yet run when the session budget ran low.
+
+## Session status at 11:10 CET
+- Done and verified: P0 install (per account), P2 accounts/ACL (ts_site), P3 profiles/index, P4 BUILD review + PR-06, release, ASK pos/neg, footer v2, REQUEST, GRANT ONCE, granted ASK.
+- Open: ts_quality GRANT refusal (owner step), ts_finance ASK/ACL, demo recording (~2:30), final ZIP/e-mail (deadline 16 Dec 23:45 PT). NAS window ends 14 Dec 04:00 CET.
