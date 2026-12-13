@@ -254,3 +254,9 @@ Recorded so that nothing is claimed that was not done.
 - **Grant CURRENT fields:** the grant record added `grant_type: GRANT_ONCE` and `request_id: REQ-SITE-001` to the `lifecycle.md` example fields. They are additional, not aliases of required fields; the example list is not stated to be closed. Minor deviation.
 - **Separate owner decision notice in `decisions/`: NOT_RUN** for REQ-SITE-001 (grant) and REQ-QUAL-001 (refusal); request cards remain PENDING.
 - **Universal Search / Knowledge Base isolation (P2-4), wrong-hash and expired-CURRENT negative controls, REFRESH, profile revision, prompt-injection regression: NOT_RUN** in Round 3 (deprioritised; see FUTURE_STEPS.md).
+
+## P0 follow-ups after review (ts_site, 12:05–12:10)
+- `TS_REQUESTS/ts_site/granted` lists `CURRENT.txt` (417 B) and `grant-REQ-SITE-001-v1.txt` (214 B).
+- F2 rename of `CURRENT.txt` → "Insufficient permissions to perform this operation". PASS.
+- Delete of `grant-REQ-SITE-001-v1.txt` (Recycle Bin option) → "Insufficient permissions…"; 2 items remain. PASS. The requester cannot alter or remove its own grant or its CURRENT record.
+- Recycle Bin app as ts_site: Personal → no files; Shared → no files. The retired Site edition-1 files (moved to the TS_VIEW_SITE recycle bin by admin) are **not visible to ts_site**. PASS. (Shares were created with the default "Enable Recycle Bin / Admin only" option.)
