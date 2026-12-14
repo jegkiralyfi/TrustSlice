@@ -1,0 +1,255 @@
+{
+  "version": "0.3.3",
+  "source_commit": "ab853f7068841392f74f54893b0260203f3aa1f0",
+  "scope": "static source assertions and ZIP structure/byte checks only; not functional tests",
+  "checks": [
+    {
+      "name": "root stable identifier",
+      "pass": true
+    },
+    {
+      "name": "all 13 Markdown files read",
+      "pass": true
+    },
+    {
+      "name": "root self-contained ASK and no private source reads",
+      "pass": true
+    },
+    {
+      "name": "write gate explicit no auto approval",
+      "pass": true
+    },
+    {
+      "name": "native copy barrier",
+      "pass": true
+    },
+    {
+      "name": "request separation",
+      "pass": true
+    },
+    {
+      "name": "snapshot freshness caveat",
+      "pass": true
+    },
+    {
+      "name": "runtime NOT_RUN",
+      "pass": true
+    },
+    {
+      "name": "all regression identifiers present",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "link SKILL.md -> references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "no known evaluation fixture literal markers",
+      "pass": true
+    },
+    {
+      "name": "100 files / 10 MB limit",
+      "pass": true
+    },
+    {
+      "name": "local header SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "local header references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "archive bytes references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "central directory boundary",
+      "pass": true
+    },
+    {
+      "name": "central entry SKILL.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/architecture-contract.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/guided-setup-recovery.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/integrity-checks.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/lifecycle.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/operation-contract.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/request-workflow.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/round2-validation.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/source-formats.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/user-messages.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/validation.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/view-registry.md",
+      "pass": true
+    },
+    {
+      "name": "central entry references/worked-example.md",
+      "pass": true
+    },
+    {
+      "name": "EOCD",
+      "pass": true
+    }
+  ],
+  "passed": 60,
+  "failed": 0,
+  "files": 13,
+  "uncompressed_bytes": 47306,
+  "zip_bytes": 49032,
+  "official_ugreen_checker": "NOT_RUN",
+  "new_nas_runtime": "NOT_RUN",
+  "deterministic_runtime_verifier": "NOT_IMPLEMENTED"
+}

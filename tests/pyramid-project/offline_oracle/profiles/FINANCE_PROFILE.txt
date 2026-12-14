@@ -1,0 +1,25 @@
+TRUSTSLICE PROFILE
+profile_id: FIN
+version: 1
+member: Anna Kovacs (fictional)
+nas_account: ts_finance
+project: PYR-001
+
+## Description (context only, grants nothing)
+role: Project finance controller
+reports_to: Project director
+responsibilities: Pays suppliers, tracks the payment schedule, manages guarantees and checks completion certificates and warranty claims.
+
+## May see
+FIN-MAY-01: Delivery dates and delivery lot identifiers.
+FIN-MAY-02: Bank guarantees, guarantee references and guaranteed amounts.
+FIN-MAY-03: Customer data needed for invoicing.
+FIN-MAY-04: Supplier identity, commercial dispatch references and other supplier commercial records.
+FIN-MAY-05: Payment schedule, prices and invoices.
+FIN-MAY-06: Certificates of completion and lot acceptance records.
+FIN-MAY-07: Warranty claim amounts and status.
+
+## Never
+FIN-NEVER-01: Personal data and performance reviews of colleagues.
+FIN-NEVER-02: Technical method know-how and construction methods.
+FIN-NEVER-03: Information about other projects.

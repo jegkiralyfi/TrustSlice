@@ -1,0 +1,86 @@
+{
+  "checkFormatVersion": "2.0.0",
+  "status": "static-pass-needs-target-validation",
+  "target": {
+    "skillName": "evidence-lens"
+  },
+  "catalog": {
+    "checkedVersion": "2.2.0"
+  },
+  "files": [
+    {
+      "path": "references/architecture-contract.md",
+      "sha256": "7d93da67760789a83fc113886ccb65e03a6e345f5e05559ab5fae2120b88727f"
+    },
+    {
+      "path": "references/guided-setup-recovery.md",
+      "sha256": "410030989fed92c67731fd66d5223e925b3008dedb41653fe71c6ad2837b5bc8"
+    },
+    {
+      "path": "references/integrity-checks.md",
+      "sha256": "07120765505367ed90ed6d5fb603ce6334f383a872c19da047bcd139f6248b0e"
+    },
+    {
+      "path": "references/lifecycle.md",
+      "sha256": "1aba2db72ad85d3ee5fb9475d332081f9b4391867c0f5d48bcd7da6c1d2a1df9"
+    },
+    {
+      "path": "references/operation-contract.md",
+      "sha256": "b8dd587b1678263f2b7c552e4e875a0ad1d0d42e3a42d6d5c313c27b13baec27"
+    },
+    {
+      "path": "references/profile-contract.md",
+      "sha256": "b84668e7480952c3f7cf562dbac904bb60aeb016fa7776b1f7022bdf9ad070a1"
+    },
+    {
+      "path": "references/request-workflow.md",
+      "sha256": "6463b8e01d28f9da122fc56705a32de45eaef321bc4990f4849c4fb2a6acfdf4"
+    },
+    {
+      "path": "references/round2-validation.md",
+      "sha256": "dba756a01be4edc4c8f134e066262b493db6e42d2ed8f694e330e58672456256"
+    },
+    {
+      "path": "references/source-formats.md",
+      "sha256": "f13bdf13329d5d3a757f583688dbe18877c1e452d66c3a63f54fa720b7fdafb7"
+    },
+    {
+      "path": "references/ui-kit.md",
+      "sha256": "1586a324287430c3adca26a50f3717dc9e1b35c9f6cf17aea84719b01b28060c"
+    },
+    {
+      "path": "references/user-messages.md",
+      "sha256": "e239936969b86f945d3a692372c30516a2229ed2dae6685c77965db27eb5590f"
+    },
+    {
+      "path": "references/validation.md",
+      "sha256": "37745db15a51d4d34691ae09b58aef81c46a1ca79e075d6bf2ff98993d046e79"
+    },
+    {
+      "path": "references/view-registry.md",
+      "sha256": "3d51b10c1c3f52b50c8a9a49d470e4efac113f7b238148b9a1675e51efd737b5"
+    },
+    {
+      "path": "references/worked-example.md",
+      "sha256": "3d1cc80dce4e3b322a4482c05abcd5a8cd54a4615d752ee5165b3515c7e8071a"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "a905a21f85862dd0ffc65f971f6f7264f652fc2df68e3e1b5798e1a6d7699e1f"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "info": 0
+  },
+  "diagnostics": [
+    {
+      "code": "DELEGATION_WORKFLOW_STATIC_VALIDATION_INCOMPLETE",
+      "severity": "warning",
+      "file": "SKILL.md",
+      "message": "正文中没有可机械识别的标准 delegate 命令。",
+      "suggestion": "人工确认该 Skill 是否无需 NAS 专家；需要时补充标准 delegate 命令。"
+    }
+  ]
+}

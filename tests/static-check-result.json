@@ -1,0 +1,62 @@
+{
+  "checkFormatVersion": "2.0.0",
+  "status": "static-pass",
+  "target": {
+    "skillName": "evidence-lens"
+  },
+  "catalog": {
+    "checkedVersion": "2.0.0"
+  },
+  "files": [
+    {
+      "path": "references/architecture-contract.md",
+      "sha256": "8545e55c942db16258cf2aa1df8ed724ab02654b036f9f2267b0cec2acfb31a3"
+    },
+    {
+      "path": "references/integrity-checks.md",
+      "sha256": "729b1f202809c37236f354390f51011d4b38fb95784301951e105f12212465e5"
+    },
+    {
+      "path": "references/lifecycle.md",
+      "sha256": "8a9a78d9473a4bf37462b90bc53cbaf24be65a85274564045e65d506acb41f9c"
+    },
+    {
+      "path": "references/request-workflow.md",
+      "sha256": "ca0244a49fcd49a1face06d499471526d282a3d8aca9c54333c6942fd96a3037"
+    },
+    {
+      "path": "references/round2-validation.md",
+      "sha256": "4d060888f58968d1a6fe5657ab277a6440f75520a87983d3c67e765bd3487fde"
+    },
+    {
+      "path": "references/source-formats.md",
+      "sha256": "76ca10643fa99b66fbc11d4184052d40aced88ed826d6f36b61dfe05961f7a34"
+    },
+    {
+      "path": "references/user-messages.md",
+      "sha256": "d1005f8016f290420dfb16630204306a7f1b87174beff90630617d22ec1772a1"
+    },
+    {
+      "path": "references/validation.md",
+      "sha256": "d3912bf0ad655fd09c6c56cd16847ee80481f41bdd62c19ec1782a67054c07e9"
+    },
+    {
+      "path": "references/view-registry.md",
+      "sha256": "b58c9c78fca0e57f5acf78d8752346eef46d8f1f52577de3b9db6840a195ca96"
+    },
+    {
+      "path": "references/worked-example.md",
+      "sha256": "a755560362c11292cb964da6f96f5709ce5c39528dc0399a547036bc91da7dae"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "f2dc4d47e580309fce4d465fa7581a6f8ab4da6e06902cb096f7a86c2e1b85a7"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "diagnostics": []
+}

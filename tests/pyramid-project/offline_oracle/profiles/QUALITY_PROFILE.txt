@@ -1,0 +1,21 @@
+TRUSTSLICE PROFILE
+profile_id: QUAL
+version: 1
+member: Dora Szabo (fictional)
+nas_account: ts_quality
+project: PYR-001
+
+## Description (context only, grants nothing)
+role: Quality lead
+reports_to: Project director
+responsibilities: Checks delivered material against conformity declarations, records discrepancies and issues release records.
+
+## May see
+QUAL-MAY-01: Delivery lot identifiers and delivery dates.
+QUAL-MAY-02: Inspection requirements, conformity declarations and quality plans.
+QUAL-MAY-03: Lot acceptance and release records.
+
+## Never
+QUAL-NEVER-01: Commercial dispatch references, prices, payment terms and bank guarantees.
+QUAL-NEVER-02: Personal data and performance reviews of colleagues.
+QUAL-NEVER-03: Information about other projects.
